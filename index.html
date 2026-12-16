@@ -8,8 +8,8 @@
 <meta name="description" content="ALE Health 与 Biology 研究方向清单。按领域筛选候选题，勾选方向，分享本轮合成计划。">
 <meta name="theme-color" content="#133c36">
 <title>ALE · 数据合成选题清单</title>
-<link rel="stylesheet" href="style.css?v=2">
-<script src="app.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <header><div class="wrap top"><div class="mark"><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="15" cy="15" r="12"/><ellipse rx="5.5" ry="12" cx="15" cy="15" transform="rotate(36 15 15)"/><path d="M3 15h24"/></svg><b>ALE</b><i></i>研究协作清单</div><nav><a href="https://ale-health.org/#global-health" target="_blank" rel="noopener">Health 官网 ↗</a><a href="https://ale-biology.org/taxonomy/index.html" target="_blank" rel="noopener">Biology 官网 ↗</a></nav></div></header>
@@ -17,30 +17,32 @@
 <section class="intro">
 <div><div class="kicker">HEALTH &nbsp; / &nbsp; BIOLOGY　 ·　2026.12.16</div>
 <h1>数据合成选题清单</h1>
-<p>21 个大类中，<strong>15 个有直接候选，6 个还需补题</strong>。<br>全球健康与临床评估共用腕表题 T03。每类用不同题时，最多覆盖 14 类。</p>
+<p>21 个大类中，<strong>18 个有直接候选，3 个还需补题</strong>。<br>18 个大类各有一道不同的代表题。题源包括正式清单以外的任务，尚未逐题验收。</p>
 </div>
 <div class="comparison"><div class="label"><b>大类覆盖</b><small>有直接候选 / 全部大类</small></div>
-<button data-track="Health"><b>Health</b><span class="bar"><i style="width:81.82%"></i></span><strong>9 <small>/ 11</small></strong></button>
-<button data-track="Biology"><b>Biology</b><span class="bar"><i style="width:60%"></i></span><strong>6 <small>/ 10</small></strong></button>
+<button data-track="Health"><b>Health</b><span class="bar"><i style="width:90.91%"></i></span><strong>10 <small>/ 11</small></strong></button>
+<button data-track="Biology"><b>Biology</b><span class="bar"><i style="width:80%"></i></span><strong>8 <small>/ 10</small></strong></button>
 </div></section>
 <div class="views" id="views" aria-label="统计层级">
-<button data-view="fields"><b>大类</b><span>15 / 21</span><small>71.4%</small></button>
-<button data-view="areas"><b>小类</b><span>30 / 110</span><small>27.3%</small></button>
-<button data-view="directions"><b>研究方向</b><span>40 / 247</span><small>16.2%</small></button>
+<button data-view="fields"><b>大类</b><span>18 / 21</span><small>85.7%</small></button>
+<button data-view="areas"><b>小类</b><span>42 / 110</span><small>38.2%</small></button>
+<button data-view="directions"><b>研究方向</b><span>55 / 247</span><small>22.3%</small></button>
 </div>
 <p class="rule">每个大类或小类中，只要一个研究方向有直接候选，就计为覆盖。覆盖不代表整类已完成。上方数字为全清单统计。</p>
+<aside class="scope"><div><b>扩查新增 52 条题源线索</b>　<span>37 个工作区题包，其余为草稿、附件、设计卡或其他线索。仅有题面和题名的记录不计入直接覆盖。</span></div>
+<div class="buttons"><button id="additions">查看新增题源</button><button id="newhit">新增覆盖 · 15</button><button id="representatives">代表题 · 18</button></div></aside>
 <section class="tools" aria-label="筛选与分享">
 <div class="action"><div id="tabs"></div><div class="buttons"><button id="export">导出 CSV ↓</button><button class="solid" id="share"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 7l3-3a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-7 0M14 17l-3 3a5 5 0 0 1-7-7l4-4a5 5 0 0 1 7 0"/></svg>复制分享链接</button></div></div>
 <div class="filters"><input id="q" type="search" placeholder="搜索方向、题名、编号或关键词" aria-label="搜索"><select id="track" aria-label="赛道"><option value="">全部赛道</option><option>Health</option><option>Biology</option></select><select id="field" aria-label="大类"></select><select id="area" aria-label="小类"></select><button id="global" title="查看全球健康的 9 个方向">全球健康 · 9</button><button id="pilot">简化试点 · 3</button><button id="reset" class="plain">重置筛选</button></div>
 <div id="trail"></div><div class="summary"><div><span id="count" aria-live="polite">正在读取清单…</span><span class="wide">　·　</span><button id="choose" class="plain">已选 0</button><button id="remove" class="plain" hidden>清空勾选</button></div>
-<details><summary>如何协作与判断匹配？</summary><div class="tip">点击大类查看小类，再点小类进入研究方向。分组页按整组统计，搜索不改变组内分母。勾选方向，点「已选」查看清单，再复制链接。链接保存当时的筛选和勾选，之后的修改不会自动同步。导出 CSV 只包含当前视图的行，并留有负责人、优先级和备注栏。<br><br>直接候选与研究目标或独立子目标相符。相邻方法只能复用部分方法或数据结构。题面登记尚缺完整环境。未匹配限本轮范围。仅列目录的方向未做环境评估。试点只验证了简化任务。<br><br>分类参考两站公开草案。此页为独立协作记录，题号由本清单分配。一个候选题可对应多个方向。</div></details></div>
+<details><summary>如何协作与判断匹配？</summary><div class="tip">点击大类查看小类，再点小类进入研究方向。分组页按整组统计，搜索不改变组内分母。“新增题源”显示关联到新线索的研究方向。“新增覆盖”包含复核旧题后的更正。“代表题”每个已有直接候选的大类选一个方向，按首项取题。勾选方向，点「已选」查看清单，再复制链接。链接保存当时的筛选和勾选，之后的修改不会自动同步。导出 CSV 只包含当前视图的行，并留有负责人、优先级和备注栏。<br><br>直接候选与研究目标或独立子目标相符。相邻方法只能复用部分方法或数据结构。题面登记尚缺完整环境。未匹配限本轮范围。仅列目录的方向未做环境评估。试点只验证了简化任务。<br><br>分类参考两站公开草案。此页为独立协作记录，题号由本清单分配。一个候选题可对应多个方向。</div></details></div>
 <div id="fallback" hidden><label>请复制以下链接 <input id="url" readonly></label></div>
 </section>
 <section id="groups" hidden>
 <div id="hint"></div>
 <table class="matrix"><thead id="grouphead"></thead><tbody id="groupbody"></tbody></table>
 </section>
-<table id="detail" hidden><thead><tr><th><input id="all" type="checkbox" aria-label="勾选全部显示的方向"></th><th>研究方向</th><th>匹配情况</th><th>候选题 · 首项优先</th><th>判断依据与待补内容</th></tr></thead><tbody id="list"></tbody></table>
+<table id="detail" hidden><thead><tr><th><input id="all" type="checkbox" aria-label="勾选全部显示的方向"></th><th>研究方向</th><th>匹配情况</th><th>题源线索 · 首项优先</th><th>判断依据与待补内容</th></tr></thead><tbody id="list"></tbody></table>
 <div id="empty" hidden>没有符合条件的方向。<button class="plain" id="restore">重置筛选</button></div>
 <footer>按官网分类顺序排列　 ·　21 个大类　 /　110 个小类　 /　247 个研究方向　 <a href="#top" id="back">回到顶部 ↑</a></footer>
 <noscript>请启用 JavaScript 查看清单。</noscript>

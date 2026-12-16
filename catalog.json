@@ -10,9 +10,16 @@
    "source": "https://ale-health.org/#global-health",
    "note": "有模拟人群和健康效用模型，仍需年龄别死亡率、寿命表及独立负担核算。",
    "targets": [
-    "T01"
+    "T01",
+    "T90"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T90",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -32,13 +39,20 @@
    "area": "Environmental and occupational exposure",
    "direction": "Air pollution and exposure modelling",
    "id": "global.environ.airpoll",
-   "level": "B",
+   "level": "A",
    "source": "https://ale-health.org/#global-health",
-   "note": "大气臭氧层析可借用反演框架，缺地表污染、人口空间权重与暴露真值。",
+   "note": "跨站留出校准可用于 PM2.5 监测。人群加权暴露仍需另外验证。",
    "targets": [
+    "T85",
     "T02"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T85",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -110,11 +124,19 @@
    "area": "Health in low-resource settings",
    "direction": "Maternal and child health programmes",
    "id": "global.lmic.mch",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-health.org/#global-health",
-   "note": "需要母婴项目覆盖率、服务可及性和随访结果。新生儿脑电题无法评估项目成效。",
-   "targets": [],
-   "pilot": false
+   "note": "儿童群体调查可借用统计设计，缺母婴项目覆盖与干预效果评价。",
+   "targets": [
+    "T90"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T90",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -194,9 +216,16 @@
    "source": "https://ale-health.org/#epidemiology",
    "note": "有已知反事实基准，需额外定义偏倚模型及敏感性指标。",
    "targets": [
-    "T06"
+    "T06",
+    "T115"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T115",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -270,12 +299,24 @@
    "id": "epi.synth.meta",
    "level": "A",
    "source": "https://ale-health.org/#epidemiology",
-   "note": "已有临床研究汇总与预测模型荟萃分析工作流。需移植 GUI 评分并处理研究间异质性。",
+   "note": "已有临床研究汇总与预测模型荟萃分析工作流。需移植 GUI 评分并处理研究间异质性。 仅有既往研究的汇总结局比例，未验证宿主生物标志物预测。",
    "targets": [
     "T10",
-    "T11"
+    "T11",
+    "T95",
+    "T87"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T95",
+     "level": "A"
+    },
+    {
+     "key": "T87",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -390,11 +431,19 @@
    "area": "Endpoints and patient-reported outcomes",
    "direction": "Surrogate endpoint validation",
    "id": "trials.endpoint.surrogate",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-health.org/#clinical-trials",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "可借用预注册终点定义，不能据此判定代理终点有效。",
+   "targets": [
+    "T88"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T88",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -430,9 +479,16 @@
    "source": "https://ale-health.org/#clinical-trials",
    "note": "原题含预定义估计目标与多重检验。按追访批次和估计目标验算。",
    "targets": [
-    "T04"
+    "T04",
+    "T88"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T88",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -442,12 +498,19 @@
    "id": "trials.conduct.missing",
    "level": "A",
    "source": "https://ale-health.org/#clinical-trials",
-   "note": "缺失随访能形成受预算约束的补查任务。需保留原始结局和封存评估。",
+   "note": "缺失随访能形成受预算约束的补查任务。需封存结局并复核评估。",
    "targets": [
     "T04",
-    "T15"
+    "T15",
+    "T127"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T127",
+     "level": "P"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -496,11 +559,19 @@
    "area": "EHR data modelling and phenotyping",
    "direction": "Common data models and federated queries",
    "id": "informatics.ehrmodel.omop",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-health.org/#health-informatics",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "原题含跨院编码统一和记录关联，尚未验证 FHIR 接口或联邦查询。",
+   "targets": [
+    "T86"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T86",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -510,12 +581,29 @@
    "id": "informatics.predict.riskmodel",
    "level": "A",
    "source": "https://ale-health.org/#health-informatics",
-   "note": "生存风险与术中风险都有候选任务，补预测校准和分层验证。",
+   "note": "生存风险与术中风险都有候选任务，补预测校准和分层验证。 已有儿童调查推断及风险筛查，未测项目效果，也未计算疾病负担。",
    "targets": [
     "T17",
-    "T16"
+    "T16",
+    "T90",
+    "T114",
+    "T135"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T90",
+     "level": "A"
+    },
+    {
+     "key": "T114",
+     "level": "A"
+    },
+    {
+     "key": "T135",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -525,12 +613,29 @@
    "id": "informatics.predict.temporal",
    "level": "A",
    "source": "https://ale-health.org/#health-informatics",
-   "note": "使用医院或设备留出评估迁移，时间漂移须另分切点。",
+   "note": "使用医院或设备留出评估迁移，时间漂移须另分切点。 可审计跨院告警与阈值变化，只使用离线评估结果。",
    "targets": [
     "T18",
-    "T19"
+    "T19",
+    "T94",
+    "T114",
+    "T126"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T94",
+     "level": "A"
+    },
+    {
+     "key": "T114",
+     "level": "B"
+    },
+    {
+     "key": "T126",
+     "level": "P"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -553,14 +658,21 @@
    "area": "Decision support and deployment",
    "direction": "Alerting, silent trials and alert fatigue",
    "id": "informatics.cdss.alert",
-   "level": "B",
+   "level": "A",
    "source": "https://ale-health.org/#health-informatics",
-   "note": "已有阈值和配额，尚缺静默上线阶段及警报负担的独立标签。",
+   "note": "可审计跨院告警与阈值变化，只使用离线评估结果。",
    "targets": [
+    "T94",
     "T18",
     "T22"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T94",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -583,11 +695,19 @@
    "area": "Standards and interoperability",
    "direction": "Exchange standards and terminology mapping",
    "id": "informatics.standards.fhir",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-health.org/#health-informatics",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "有跨院记录对齐和编码协调，未验证 FHIR 接口。",
+   "targets": [
+    "T86"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T86",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -595,13 +715,20 @@
    "area": "Standards and interoperability",
    "direction": "Clinical ontologies and coding",
    "id": "informatics.standards.ontology",
-   "level": "B",
+   "level": "A",
    "source": "https://ale-health.org/#health-informatics",
-   "note": "实体识别可做入口，需另加标准概念映射及金标准。",
+   "note": "跨院数据整合直接考核诊断编码协调，术语交换协议尚未核实。",
    "targets": [
+    "T86",
     "T24"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T86",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -609,11 +736,19 @@
    "area": "Privacy and distributed learning",
    "direction": "De-identification and re-identification risk",
    "id": "informatics.privacy.deid",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-health.org/#health-informatics",
-   "note": "缺经过批准的虚构记录、标注和隐私评估契约。",
-   "targets": [],
-   "pilot": false
+   "note": "涉及统计隐私保护，仍缺完整联邦学习或重识别风险评价。",
+   "targets": [
+    "T89"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T89",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -621,11 +756,19 @@
    "area": "Privacy and distributed learning",
    "direction": "Federated and privacy-preserving learning",
    "id": "informatics.privacy.federated",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-health.org/#health-informatics",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "有差分隐私统计任务，仍需验证分布式学习目标。",
+   "targets": [
+    "T89"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T89",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -675,11 +818,18 @@
    "id": "assess.wearable.digbio",
    "level": "A",
    "source": "https://ale-health.org/#clinical-assessment",
-   "note": "有同步运动信号及跨动作留出，适合作为连续传感器重建子任务。",
+   "note": "腕表运动重建和跨个体穿戴信号预测，需分别评估测量误差和预警质量。",
    "targets": [
-    "T03"
+    "T03",
+    "T93"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T93",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -786,9 +936,16 @@
    "targets": [
     "T29",
     "T30",
-    "T31"
+    "T31",
+    "T104"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T104",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -798,13 +955,25 @@
    "id": "imaging.quant.qmri",
    "level": "A",
    "source": "https://ale-health.org/#medical-imaging",
-   "note": "定量磁化率与弹性图可优先测试观测扰动，原数值真值固定。第三个候选为相邻 PET 反演。",
+   "note": "定量磁化率与弹性图可优先测试观测扰动，原数值真值固定。第三个候选为相邻 PET 反演。 可作定量影像任务，不含临床或组学数据融合的完整目标。",
    "targets": [
     "T32",
     "T33",
-    "T34"
+    "T34",
+    "T107",
+    "T91"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T107",
+     "level": "A"
+    },
+    {
+     "key": "T91",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -816,9 +985,16 @@
    "source": "https://ale-health.org/#medical-imaging",
    "note": "已有区域统计量，需增加多扫描或多读者的重复性评价。",
    "targets": [
-    "T35"
+    "T35",
+    "T118"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T118",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -830,9 +1006,21 @@
    "source": "https://ale-health.org/#medical-imaging",
    "note": "有眼底分级，预测未来结局需增加独立随访标签。",
    "targets": [
-    "T36"
+    "T36",
+    "T104",
+    "T118"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T104",
+     "level": "B"
+    },
+    {
+     "key": "T118",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -855,13 +1043,25 @@
    "area": "Registration and multimodal fusion",
    "direction": "Fusing imaging with clinical and omic data",
    "id": "imaging.multimodal.fusion",
-   "level": "B",
+   "level": "A",
    "source": "https://ale-health.org/#medical-imaging",
-   "note": "有多组学模型但缺配对影像及跨模态对齐。",
+   "note": "有影像和空间表达配对及留出预测。原肝脏题仍只有题面。",
    "targets": [
+    "T116",
+    "T107",
     "T39"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T116",
+     "level": "A"
+    },
+    {
+     "key": "T107",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -881,13 +1081,20 @@
    "area": "Cardiac electrophysiology and ECG",
    "direction": "Arrhythmia detection and classification",
    "id": "signals.cardiacsig.arrhythmia",
-   "level": "B",
+   "level": "A",
    "source": "https://ale-health.org/#physiological-signals",
-   "note": "有 ECG 多标签分类但需明确节律标签，不能用超诊断类替代心律失常。",
+   "note": "现有题面明确评估心动过缓预警与跨个体迁移，仅覆盖心律异常中的一个子目标。",
    "targets": [
+    "T101",
     "T40"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T101",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -910,13 +1117,20 @@
    "area": "Cardiac electrophysiology and ECG",
    "direction": "Cardiac electrophysiology simulation",
    "id": "signals.cardiacsig.epmodel",
-   "level": "P",
+   "level": "B",
    "source": "https://ale-health.org/#physiological-signals",
-   "note": "有瘢痕折返题面，尚缺完整可执行任务包。",
+   "note": "新增心脏电活动成像反演题，仍缺正向仿真评分。",
    "targets": [
+    "T106",
     "T42"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T106",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -926,11 +1140,18 @@
    "id": "signals.neurosig.seizure",
    "level": "A",
    "source": "https://ale-health.org/#physiological-signals",
-   "note": "脑电复核预算和指标已定义，需先补齐冻结数据。",
+   "note": "新增穿戴设备预警题，未见标准参考入口。原有脑电题仍缺冻结数据。",
    "targets": [
-    "T43"
+    "T43",
+    "T93"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T93",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -954,11 +1175,23 @@
    "id": "signals.hemo.cfdflow",
    "level": "B",
    "source": "https://ale-health.org/#physiological-signals",
-   "note": "有血栓流动模型，仍需个体血管几何和流场评价。",
+   "note": "有血管阻力和几何估计题源，未核实患者个体流场评分。",
    "targets": [
-    "T45"
+    "T45",
+    "T92",
+    "T129"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T92",
+     "level": "B"
+    },
+    {
+     "key": "T129",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -984,9 +1217,16 @@
    "source": "https://ale-health.org/#physiological-signals",
    "note": "有呼吸暂停分类，缺呼吸机波形和肺力学参数真值。",
    "targets": [
-    "T47"
+    "T47",
+    "T113"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T113",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -994,11 +1234,19 @@
    "area": "Respiration and ventilation",
    "direction": "Gas exchange and oxygenation modelling",
    "id": "signals.resp.gasex",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-health.org/#physiological-signals",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "只有成像反演，缺呼吸机和气体交换金标准。",
+   "targets": [
+    "T113"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T113",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1008,12 +1256,19 @@
    "id": "signals.deteriorate.ews",
    "level": "A",
    "source": "https://ale-health.org/#physiological-signals",
-   "note": "有警报阈值与提前预警的时间约束，可独立回放离线告警负担。",
+   "note": "有警报阈值与提前预警的时间约束，可独立回放离线告警负担。 现有题面明确评估心动过缓预警与跨个体迁移，仅覆盖心律异常中的一个子目标。",
    "targets": [
     "T18",
-    "T16"
+    "T16",
+    "T101"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T101",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1023,11 +1278,18 @@
    "id": "signals.deteriorate.sepsis",
    "level": "A",
    "source": "https://ale-health.org/#physiological-signals",
-   "note": "有分院留出和告警阈值。限授权离线评测，重新执行评分及时间泄漏检查。",
+   "note": "有分院留出和告警阈值。限授权离线评测，重新执行评分及时间泄漏检查。 可审计跨院告警与阈值变化，只使用离线评估结果。",
    "targets": [
-    "T18"
+    "T18",
+    "T94"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T94",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1037,12 +1299,19 @@
    "id": "signals.deteriorate.waveform",
    "level": "A",
    "source": "https://ale-health.org/#physiological-signals",
-   "note": "有同步波形与参考通道。可按传感器缺失组合评估重建。",
+   "note": "有同步波形与参考通道。可按传感器缺失组合评估重建。 现有题面明确评估心动过缓预警与跨个体迁移，仅覆盖心律异常中的一个子目标。",
    "targets": [
     "T46",
-    "T47"
+    "T47",
+    "T101"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T101",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1067,13 +1336,20 @@
    "id": "pathology.histo.cpath",
    "level": "A",
    "source": "https://ale-health.org/#pathology",
-   "note": "有病理分割、分类任务。需按切片来源隔离并独立重算评分。",
+   "note": "有病理分割、分类任务。需按切片来源隔离并独立重算评分。 有影像和空间表达配对及留出预测。原肝脏题仍只有题面。",
    "targets": [
     "T48",
     "T50",
-    "T49"
+    "T49",
+    "T116"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T116",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1083,11 +1359,18 @@
    "id": "pathology.histo.gradeauto",
    "level": "B",
    "source": "https://ale-health.org/#pathology",
-   "note": "眼底有序分级可复用统计方法，病理分级需新的读者标签。",
+   "note": "现有视网膜分级只可借用评分方法，缺病理读者分级。",
    "targets": [
-    "T36"
+    "T36",
+    "T128"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T128",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1095,11 +1378,19 @@
    "area": "Immunohistochemistry and molecular pathology",
    "direction": "Marker panels and scoring",
    "id": "pathology.molpath.ihc",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-health.org/#pathology",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "草稿只能作为补充来源，不按正式可用环境计。",
+   "targets": [
+    "T122"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T122",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1135,9 +1426,16 @@
    "source": "https://ale-health.org/#pathology",
    "note": "有乳腺癌分子亚型分类目标。按样本分组验证，不能复用固定预测。",
    "targets": [
-    "T39"
+    "T39",
+    "T136"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T136",
+     "level": "P"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1145,9 +1443,9 @@
    "area": "Tumour classification and staging",
    "direction": "Tumour microenvironment and immune infiltrate",
    "id": "pathology.onco.tme",
-   "level": "B",
+   "level": "A",
    "source": "https://ale-health.org/#pathology",
-   "note": "单细胞免疫变化可作相邻证据，缺组织微环境浸润的空间参照。",
+   "note": "核对过原题的活检汇总和免疫细胞比例评分，覆盖肿瘤免疫微环境中的细胞组成分析。",
    "targets": [
     "T51"
    ],
@@ -1159,13 +1457,30 @@
    "area": "Spatial omics on tissue",
    "direction": "Spatial transcriptomics in clinical samples",
    "id": "pathology.spatial.spatialtx",
-   "level": "P",
+   "level": "A",
    "source": "https://ale-health.org/#pathology",
-   "note": "有肝脏空间组学题面，未找到可独立执行的评分入口。",
+   "note": "可对照组织图像与空间表达预测。原肝脏题仍只有题面。",
    "targets": [
+    "T116",
+    "T122",
+    "T125",
     "T52"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T116",
+     "level": "A"
+    },
+    {
+     "key": "T122",
+     "level": "B"
+    },
+    {
+     "key": "T125",
+     "level": "P"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1212,11 +1527,19 @@
    "area": "Clinical chemistry and haematology",
    "direction": "Blood counts and cytometry",
    "id": "lab.chem.hemepath",
-   "level": "C",
+   "level": "P",
    "source": "https://ale-health.org/#laboratory-medicine",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "有题源登记，尚未确认可执行入口。",
+   "targets": [
+    "T124"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T124",
+     "level": "P"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1272,11 +1595,19 @@
    "area": "Liquid biopsy and circulating markers",
    "direction": "Circulating tumour DNA and MRD",
    "id": "lab.liquid.ctdna",
-   "level": "C",
+   "level": "A",
    "source": "https://ale-health.org/#laboratory-medicine",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "可核对现有模拟输出的检出限统计，不等同于临床验证。",
+   "targets": [
+    "T111"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T111",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1284,11 +1615,19 @@
    "area": "Assay quality and interpretation",
    "direction": "Reference intervals and standardisation",
    "id": "lab.quality.refint",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-health.org/#laboratory-medicine",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "可借用平台偏差分析和派生指标核对，仍缺独立参考区间评价。",
+   "targets": [
+    "T99"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T99",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1296,13 +1635,35 @@
    "area": "Assay quality and interpretation",
    "direction": "Analytical validation and lot variation",
    "id": "lab.quality.analytical",
-   "level": "B",
+   "level": "A",
    "source": "https://ale-health.org/#laboratory-medicine",
-   "note": "有光度校准，不能直接替代临床实验室批间变异数据。",
+   "note": "已有检测平台切换、检出限与批间偏差核验题，需分开复核数据和评测条件。",
    "targets": [
+    "T99",
+    "T111",
+    "T117",
+    "T119",
     "T54"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T99",
+     "level": "A"
+    },
+    {
+     "key": "T111",
+     "level": "A"
+    },
+    {
+     "key": "T117",
+     "level": "A"
+    },
+    {
+     "key": "T119",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1360,7 +1721,7 @@
    "id": "infect.vaccine.ve",
    "level": "B",
    "source": "https://ale-health.org/#infectious-disease",
-   "note": "有既往研究效应汇总，缺真实世界或检测阴性设计。",
+   "note": "既往研究汇总可借用方法，缺具备独立评价的真实世界或检测阴性设计。",
    "targets": [
     "T10"
    ],
@@ -1396,11 +1757,19 @@
    "area": "Host response and severity",
    "direction": "Host biomarkers of severity",
    "id": "infect.hostresp.sevpred",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-health.org/#infectious-disease",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "现有资料只能分析跨研究汇总结局，不能评分宿主标志物的预测效果。",
+   "targets": [
+    "T95"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T95",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1410,11 +1779,18 @@
    "id": "therapeutics.pkpd.popk",
    "level": "B",
    "source": "https://ale-health.org/#therapeutics",
-   "note": "现题为 PK/PD 曲线分析，缺人群随机效应和协变量基准。",
+   "note": "已有发育阶段及暴露响应模拟题，尚缺完整人群效应评价。",
    "targets": [
-    "T55"
+    "T55",
+    "T98"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T98",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1460,11 +1836,19 @@
    "area": "Dose individualisation",
    "direction": "Dosing in children, pregnancy and organ failure",
    "id": "therapeutics.dosing.special",
-   "level": "C",
+   "level": "A",
    "source": "https://ale-health.org/#therapeutics",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "对已有临床模拟题保留评测入口，未验证人群模型的全部要求。",
+   "targets": [
+    "T98"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T98",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1484,11 +1868,19 @@
    "area": "Drug safety and pharmacovigilance",
    "direction": "Drug-drug interaction and polypharmacy",
    "id": "therapeutics.safety.ddi",
-   "level": "C",
+   "level": "A",
    "source": "https://ale-health.org/#therapeutics",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "有独立留出分类任务，尚未检验跨分布稳定性。",
+   "targets": [
+    "T102"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T102",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Health",
@@ -1671,9 +2063,16 @@
    "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
    "note": "已有静态结构计算与盲评目标。仅评估已有结构预测结果。",
    "targets": [
-    "T57"
+    "T57",
+    "T109"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T109",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -1729,11 +2128,19 @@
    "area": "Genome assembly and variant discovery",
    "direction": "Population-scale genome resources",
    "id": "genomics.assembly.popgenome",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-biology.org/taxonomy/index.html#genomics",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "有精细定位统计任务，缺群体资源构建与适应性表型基准。",
+   "targets": [
+    "T108"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T108",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -1753,14 +2160,21 @@
    "area": "Epigenome and chromatin state",
    "direction": "Chromatin accessibility and ATAC",
    "id": "genomics.epigenome.access",
-   "level": "B",
+   "level": "A",
    "source": "https://ale-biology.org/taxonomy/index.html#genomics",
-   "note": "有公开调控区域检索，专门的可及性预测配置尚未完整。",
+   "note": "新增染色质可及性数据分析。原可及性预测配置尚未完整。",
    "targets": [
+    "T97",
     "T63",
     "T64"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T97",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -1782,12 +2196,39 @@
    "id": "genomics.transcriptome.scrna",
    "level": "A",
    "source": "https://ale-biology.org/taxonomy/index.html#genomics",
-   "note": "有单细胞聚类和命运映射，需用固定参考标签重算，并区分空间信息。",
+   "note": "有单细胞聚类和命运映射，需用固定参考标签重算，并区分空间信息。 在固定数据上评估分组及误差，不扩展到新的实验操作。",
    "targets": [
     "T65",
-    "T66"
+    "T66",
+    "T103",
+    "T112",
+    "T121",
+    "T130",
+    "T134"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T103",
+     "level": "A"
+    },
+    {
+     "key": "T112",
+     "level": "A"
+    },
+    {
+     "key": "T121",
+     "level": "A"
+    },
+    {
+     "key": "T130",
+     "level": "B"
+    },
+    {
+     "key": "T134",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -1823,11 +2264,23 @@
    "id": "genomics.proteome.msprot",
    "level": "A",
    "source": "https://ale-biology.org/taxonomy/index.html#genomics",
-   "note": "有质谱定位与独立评分。使用冻结谱图测试评分稳定性。",
+   "note": "有质谱定位与独立评分。使用冻结谱图测试评分稳定性。 核对留出谱图和校正前后的判断一致性。",
    "targets": [
-    "T68"
+    "T68",
+    "T100",
+    "T117"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T100",
+     "level": "A"
+    },
+    {
+     "key": "T117",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -1837,13 +2290,20 @@
    "id": "genomics.proteome.ptm",
    "level": "A",
    "source": "https://ale-biology.org/taxonomy/index.html#genomics",
-   "note": "已有磷酸化定位及占有率估计，可按研究来源隔离评测。",
+   "note": "已有磷酸化定位及占有率估计，可按研究来源隔离评测。 核对留出谱图和校正前后的判断一致性。",
    "targets": [
     "T68",
     "T69",
-    "T70"
+    "T70",
+    "T100"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T100",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -1877,12 +2337,19 @@
    "id": "genomics.multiomics.integrate",
    "level": "A",
    "source": "https://ale-biology.org/taxonomy/index.html#genomics",
-   "note": "多视图分类与蛋白组整合已有入口，需重新执行训练或数值对照。",
+   "note": "多视图分类与蛋白组整合已有入口，需重新执行训练或数值对照。 对照既有数据的可及性和组学整合结果，仅做存档数据评估。",
    "targets": [
     "T39",
-    "T71"
+    "T71",
+    "T97"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T97",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -2121,11 +2588,19 @@
    "area": "Microbiomes and communities",
    "direction": "Community composition and metagenomics",
    "id": "micro.microbiome.composition",
-   "level": "C",
+   "level": "A",
    "source": "https://ale-biology.org/taxonomy/index.html#micro",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "用存档的匿名群落统计比较组成变化。仅覆盖计算分析部分。",
+   "targets": [
+    "T96"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T96",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -2352,9 +2827,16 @@
    "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
    "note": "有信号反馈瞬态分析，仍需单细胞级动态观测。",
    "targets": [
-    "T76"
+    "T76",
+    "T112"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T112",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -2386,11 +2868,19 @@
    "area": "Innate immunity and inflammation",
    "direction": "Myeloid cell states and trained immunity",
    "id": "immuno.innate.myeloid",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-biology.org/taxonomy/index.html#immuno",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "压缩包中有题面和评分，预测年龄不等于验证特定免疫状态。",
+   "targets": [
+    "T134"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T134",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -2398,9 +2888,9 @@
    "area": "Lymphocyte development and repertoire",
    "direction": "V(D)J recombination and repertoire sequencing",
    "id": "immuno.adaptive.vdj",
-   "level": "B",
+   "level": "A",
    "source": "https://ale-biology.org/taxonomy/index.html#immuno",
-   "note": "可复用存档免疫库统计汇总，缺独立重排分析标签。",
+   "note": "复核原题的评分字段，确认含免疫组库配对与克隆持续性汇总，限已有记录的统计核验。",
    "targets": [
     "T51"
    ],
@@ -2412,9 +2902,9 @@
    "area": "Lymphocyte development and repertoire",
    "direction": "T-cell differentiation and exhaustion",
    "id": "immuno.adaptive.tcell",
-   "level": "B",
+   "level": "A",
    "source": "https://ale-biology.org/taxonomy/index.html#immuno",
-   "note": "有临床克隆动态摘要，未直接评估耗竭状态。",
+   "note": "复核后确认评分器单独核验细胞状态标注和耗竭亚群统计，仅覆盖已有队列的计算分析。",
    "targets": [
     "T51"
    ],
@@ -2538,9 +3028,16 @@
    "source": "https://ale-biology.org/taxonomy/index.html#neuro",
    "note": "现题为非神经细胞聚类，需新的脑区细胞分类参照。",
    "targets": [
-    "T65"
+    "T65",
+    "T121"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T121",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -2728,12 +3225,19 @@
    "id": "neurosys.whole.fmri",
    "level": "A",
    "source": "https://ale-biology.org/taxonomy/index.html#neuro",
-   "note": "有扫描仪迁移与功能成像任务，目前保留队列或校准包不全。",
+   "note": "新增脑功能连接估计。原跨扫描仪题仍需核验保留队列。",
    "targets": [
     "T19",
-    "T79"
+    "T79",
+    "T110"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T110",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -2753,11 +3257,19 @@
    "area": "Computational models of brain function",
    "direction": "Recurrent network models of cortex",
    "id": "neurosys.compneuro.rnn",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-biology.org/taxonomy/index.html#neuro",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "可用于观测序列的神经动力学建模，不能直接等同于循环网络。",
+   "targets": [
+    "T120"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T120",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -2779,12 +3291,24 @@
    "id": "neurosys.compneuro.nads",
    "level": "A",
    "source": "https://ale-biology.org/taxonomy/index.html#neuro",
-   "note": "有连续 EEG 的嵌套验证与信号恢复。需按受试者及时间隔离。",
+   "note": "有连续 EEG 的嵌套验证与信号恢复。需按受试者及时间隔离。 可补充信号处理的重放与误差核验。",
    "targets": [
     "T81",
-    "T44"
+    "T44",
+    "T105",
+    "T120"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T105",
+     "level": "A"
+    },
+    {
+     "key": "T120",
+     "level": "A"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -2930,11 +3454,19 @@
    "area": "Photosynthesis and carbon metabolism",
    "direction": "Light reactions and photoprotection",
    "id": "plant.photo.lightrx",
-   "level": "C",
+   "level": "P",
    "source": "https://ale-biology.org/taxonomy/index.html#plant",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "发现光系统能量传递草稿，有题面和环境，缺标准评分及参考入口。",
+   "targets": [
+    "T123"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T123",
+     "level": "P"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -3062,11 +3594,19 @@
    "area": "Population genetics and selection",
    "direction": "Quantitative genetics and polygenic adaptation",
    "id": "evoeco.popgen.quantgen",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "有精细定位统计任务，缺群体资源构建与适应性表型基准。",
+   "targets": [
+    "T108"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T108",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -3122,11 +3662,19 @@
    "area": "Species interaction and community ecology",
    "direction": "Coexistence theory and niche structure",
    "id": "evoeco.community.coexist",
-   "level": "C",
+   "level": "B",
    "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
-   "note": "还需找到同目标题源，明确参考结果和评分标准。",
-   "targets": [],
-   "pilot": false
+   "note": "有设计卡，群落估计不等于共存机制判定。",
+   "targets": [
+    "T132"
+   ],
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T132",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -3136,11 +3684,18 @@
    "id": "evoeco.community.global",
    "level": "B",
    "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
-   "note": "气候时间序列仅能借用验证方法，缺物种分布与范围迁移标签。",
+   "note": "地形调查和气候数据可借用观测方法，缺物种范围变化真值。",
    "targets": [
-    "T83"
+    "T83",
+    "T133"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T133",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -3150,11 +3705,18 @@
    "id": "evoeco.behav.social",
    "level": "B",
    "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
-   "note": "有动物个体再识别，缺群体互动和轨迹真值。",
+   "note": "个体再识别与种群统计设计卡都缺群体社交行为真值。",
    "targets": [
-    "T84"
+    "T84",
+    "T131"
    ],
-   "pilot": false
+   "pilot": false,
+   "extra": [
+    {
+     "key": "T131",
+     "level": "B"
+    }
+   ]
   },
   {
    "track": "Biology",
@@ -3277,7 +3839,59 @@
   "T81": "连续脑电的嵌套验证",
   "T82": "自然语音脑电编码",
   "T83": "全球海洋热量变化",
-  "T84": "动物个体再识别"
+  "T84": "动物个体再识别",
+  "T85": "跨站空气质量传感器校准",
+  "T86": "跨机构记录关联与编码协调",
+  "T87": "跨研究效应量预测",
+  "T88": "临床试验终点的方向预测",
+  "T89": "隐私约束下的统计分析",
+  "T90": "儿童生长标准与调查统计",
+  "T91": "超声断层声速图重建",
+  "T92": "冠脉影像与血流阻力估计",
+  "T93": "穿戴设备时序预警",
+  "T94": "跨院告警系统更新审计",
+  "T95": "跨研究结局比例的合并估计",
+  "T96": "群落组成变化的汇总统计",
+  "T97": "跨临床分组的染色质数据分析",
+  "T98": "发育阶段与药代模型评估",
+  "T99": "跨检测平台的纵向测量偏差",
+  "T100": "质谱定位与丰度校正",
+  "T101": "新生儿多通道监测信号分析",
+  "T102": "多药相互作用分类评估",
+  "T103": "单细胞数据的供体分组核验",
+  "T104": "纵向影像病灶跟踪与结局复核",
+  "T105": "颅内脑电频段提取复核",
+  "T106": "心脏电活动成像反演",
+  "T107": "多模态磁共振定量分析",
+  "T108": "遗传关联分析的统计评估",
+  "T109": "存档结构的二级结构标注",
+  "T110": "多模态脑成像与连接估计",
+  "T111": "循环肿瘤 DNA 检出限统计核验",
+  "T112": "跨队列细胞状态与组成分析",
+  "T113": "胸部电阻抗影像反演",
+  "T114": "预测模型更新的证据审核",
+  "T115": "高维中介分析估计量复核",
+  "T116": "组织形态与空间表达图对照",
+  "T117": "跨批次检测结果一致性审核",
+  "T118": "冠脉影像狭窄程度估计",
+  "T119": "质谱定量的测量偏差审核",
+  "T120": "皮层群体动力学模型",
+  "T121": "跨研究细胞类型标注",
+  "T122": "空间组学与蛋白测量的对照草稿",
+  "T123": "植物光系统的光能传递",
+  "T124": "多色流式数据分析题源",
+  "T125": "脑组织空间表达报告复核",
+  "T126": "视网膜模型的分布偏移",
+  "T127": "失访条件下的治疗结局统计",
+  "T128": "视网膜严重度分级",
+  "T129": "单视角主动脉几何估计",
+  "T130": "年龄相关脑组织表达分析",
+  "T131": "动物声学个体与种群统计",
+  "T132": "群落调查的统计复核",
+  "T133": "生态调查的地形观测策略",
+  "T134": "年龄与免疫细胞汇总特征",
+  "T135": "代谢指标的跨供体推断",
+  "T136": "肺部肿瘤亚型的跨队列分类"
  },
  "zh": {
   "Global and Environmental Health": "全球与环境健康",
@@ -3413,25 +4027,10 @@
   "Palaeobiology and deep time": "古生物与深时演化"
  },
  "leads": {
-  "lab.chem.routinelab": [
-   "NHANES 生化面板",
-   "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BIOPRO.htm",
-   "核对生化面板的单位、缺失比例及分位数。"
-  ],
   "infect.vaccine.ve": [
    "CDC 流感疫苗效果汇总",
    "https://www.cdc.gov/flu-vaccines-work/php/effectiveness-studies/2023-2024.html",
    "从公开汇总人数复算粗估计，区分粗估计和调整后估计。"
-  ],
-  "micro.microbiome.composition": [
-   "phyloseq · GlobalPatterns",
-   "https://joey711.github.io/phyloseq/plot_richness-examples.html",
-   "用已发表的群落统计表核对不同样本的多样性排序。"
-  ],
-  "immuno.adaptive.tcell": [
-   "GEO · GSE234099",
-   "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE234099",
-   "用已有分化阶段标签评估分组一致性，只做离线数据分析。"
   ],
   "plant.plantdev.flower": [
    "AraPheno · FT10",
@@ -3442,15 +4041,10 @@
    "Little Rock Lake 食物网",
    "https://networks.skewed.de/net/foodweb_little_rock",
    "核对食物网连边方向，复算营养级与网络统计量。"
-  ],
-  "assess.wearable.actig": [
-   "PhysioNet · Sleep-Accel",
-   "https://physionet.org/content/sleep-accel/1.0.0/",
-   "用腕部活动与睡眠标签单独出题，避免与全球健康共用 T03。"
   ]
  },
  "examples": [
-  "global.nutr.physact",
+  "global.environ.airpoll",
   "epi.bias.iv",
   "trials.conduct.missing",
   "informatics.predict.fairness",
@@ -3464,6 +4058,98 @@
   "bioeng.material.scaffold",
   "cellmol.cyto.migrate",
   "neurosys.sensory.audsom",
-  "dev.fate.lineage"
- ]
+  "dev.fate.lineage",
+  "lab.quality.analytical",
+  "micro.microbiome.composition",
+  "immuno.adaptive.tcell"
+ ],
+ "stage": {
+  "T85": "题包",
+  "T86": "题包",
+  "T87": "题包",
+  "T88": "题包",
+  "T89": "题包",
+  "T90": "题包",
+  "T91": "题包",
+  "T92": "题包",
+  "T93": "题包",
+  "T94": "题包",
+  "T95": "题包",
+  "T96": "题包",
+  "T97": "题包",
+  "T98": "题包",
+  "T99": "题包",
+  "T100": "题包",
+  "T101": "题包",
+  "T102": "题包",
+  "T103": "题包",
+  "T104": "题包",
+  "T105": "题包",
+  "T106": "题包",
+  "T107": "题包",
+  "T108": "题包",
+  "T109": "题包",
+  "T110": "题包",
+  "T111": "题包",
+  "T112": "题包",
+  "T113": "题包",
+  "T114": "题包",
+  "T115": "题包",
+  "T116": "题包",
+  "T117": "题包",
+  "T118": "题包",
+  "T119": "题包",
+  "T120": "题包",
+  "T121": "题包",
+  "T122": "草稿",
+  "T123": "草稿",
+  "T124": "登记",
+  "T125": "登记",
+  "T126": "登记",
+  "T127": "登记",
+  "T128": "登记",
+  "T129": "登记",
+  "T130": "登记",
+  "T131": "设计卡",
+  "T132": "设计卡",
+  "T133": "外链题包",
+  "T134": "附件",
+  "T135": "附件",
+  "T136": "筛选表"
+ },
+ "delta": {
+  "global.environ.airpoll": "B",
+  "global.lmic.mch": "C",
+  "trials.endpoint.surrogate": "C",
+  "informatics.ehrmodel.omop": "C",
+  "informatics.cdss.alert": "B",
+  "informatics.standards.fhir": "C",
+  "informatics.standards.ontology": "B",
+  "informatics.privacy.deid": "C",
+  "informatics.privacy.federated": "C",
+  "imaging.multimodal.fusion": "B",
+  "signals.cardiacsig.arrhythmia": "B",
+  "signals.cardiacsig.epmodel": "P",
+  "signals.resp.gasex": "C",
+  "pathology.molpath.ihc": "C",
+  "pathology.onco.tme": "B",
+  "pathology.spatial.spatialtx": "P",
+  "lab.chem.hemepath": "C",
+  "lab.liquid.ctdna": "C",
+  "lab.quality.refint": "C",
+  "lab.quality.analytical": "B",
+  "infect.hostresp.sevpred": "C",
+  "therapeutics.dosing.special": "C",
+  "therapeutics.safety.ddi": "C",
+  "genomics.assembly.popgenome": "C",
+  "genomics.epigenome.access": "B",
+  "micro.microbiome.composition": "C",
+  "immuno.innate.myeloid": "C",
+  "immuno.adaptive.vdj": "B",
+  "immuno.adaptive.tcell": "B",
+  "neurosys.compneuro.rnn": "C",
+  "plant.photo.lightrx": "C",
+  "evoeco.popgen.quantgen": "C",
+  "evoeco.community.coexist": "C"
+ }
 }

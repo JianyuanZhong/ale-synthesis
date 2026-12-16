@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const labels={'':'全部',A:'直接候选',B:'相邻方法',P:'题面登记',C:'未匹配',R:'仅列目录'};
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const uniq=a=>[...new Set(a)], keys=['fields','areas','directions'];
-let rows,titles,zh,leads,examples,shown=[],groups=[],picked=new Set(),view='fields',level='',only=false,pilot=false,timer;
+let rows,titles,zh,leads,examples,stage,delta,scope='',shown=[],groups=[],picked=new Set(),view='fields',level='',only=false,pilot=false,timer;
 const direct=x=>x.level==='A';
 const options=(id,values,all)=>$(id).replaceChildren(new Option(all,''),...uniq(values).map(v=>new Option(zh[v]||v,v)));
 function fieldOptions(){
@@ -17,6 +17,7 @@ function saveState(){
   if(view!=='fields'||level||$('track').value||$('q').value||picked.size)p.set('view',view);
   for(const key of ['track','field','area','q']) if($(key).value)p.set(key,$(key).value);
   if(level)p.set('level',level);
+  if(scope)p.set('scope',scope);
   if(pilot)p.set('pilot','1');
   if(only)p.set('only','1');
   if(picked.size)p.set('pick',[...picked].map(i=>i.toString(36)).join('.'));
@@ -37,13 +38,14 @@ function readState(){
   if(view!=='directions')$('area').value='';
   $('q').value=p.get('q')||'';
   level=(view==='directions'?Object.keys(labels):['hit','gap']).includes(p.get('level'))?p.get('level'):'';
+  scope=view==='directions'&&['additions','newhit','representatives'].includes(p.get('scope'))?p.get('scope'):'';
   pilot=p.get('pilot')==='1'&&view==='directions';
   picked=new Set((p.get('pick')||'').split('.').filter(s=>/^[0-9a-z]{1,2}$/.test(s)).map(s=>parseInt(s,36)).filter(i=>i<rows.length));
   only=p.get('only')==='1'&&picked.size>0&&view==='directions';
   draw();
 }
 function reset(){
-  level='';only=false;pilot=false;
+  scope='';level='';only=false;pilot=false;
   $('q').value='';$('track').value='';fieldOptions();areaOptions();
 }
 function move(next,track='',field='',area=''){
@@ -52,7 +54,7 @@ function move(next,track='',field='',area=''){
 }
 function counter(){
   const n=shown.filter(x=>picked.has(x.i)).length;
-  if(view==='directions')$('count').textContent='显示 '+shown.length+' 个方向 · '+new Set(shown.flatMap(x=>x.targets)).size+' 个候选题';
+  if(view==='directions')$('count').textContent='显示 '+shown.length+' 个方向 · '+new Set(shown.flatMap(x=>x.targets)).size+' 条题源线索';
   $('all').checked=shown.length>0&&n===shown.length;
   $('all').indeterminate=n>0&&n<shown.length;
   $('all').disabled=shown.length===0;
@@ -83,7 +85,7 @@ function summarize(data){
 function groupNote(g){
   const k=g.rep?.targets[0];
   let html=k?'<div class="task"><em>'+k+'</em>'+esc(titles[k])+'</div>':'';
-  if(k==='T03')html+='<small>两个大类共用此题</small>';
+  if(k&&stage[k])html+='<small class="addition">本轮新增 · '+esc(stage[k])+'</small>';
   if(g.lead){
     const [title,url,proposal]=leads[g.lead.id];
     html+='<div class="proposal"><small>'+(k?'独立备选':'补题建议')+' · 公开数据</small><a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(title)+' ↗</a><div>'+esc(proposal)+'</div></div>';
@@ -114,6 +116,10 @@ function groupDraw(){
   $('empty').hidden=!!groups.length;
 }
 function draw(){
+  for(const id of ['additions','newhit','representatives']){
+    $(id).classList.toggle('active',scope===id);
+    $(id).setAttribute('aria-pressed',scope===id);
+  }
   const detail=view==='directions';
   $('detail').hidden=!detail;$('groups').hidden=detail;
   $('field').hidden=view==='fields';$('area').hidden=!detail;
@@ -125,13 +131,18 @@ function draw(){
   $('trail').innerHTML=view==='fields'?'':'<button class="plain" data-go="fields">全部大类</button> › '+(detail?'<button class="plain" data-go="areas">'+esc(zh[$('field').value]||'全部小类')+'</button> › '+esc(zh[$('area').value]||'研究方向'):esc(zh[$('field').value]||'全部小类'));
   if(!detail){groupDraw();counter();return}
   const q=$('q').value.trim().toLowerCase(),track=$('track').value,field=$('field').value;
-  const sub=rows.filter(x=>(!only||picked.has(x.i))&&(!pilot||x.pilot)&&(!track||x.track===track)&&(!field||x.field===field)&&(!$('area').value||x.area===$('area').value)&&(!q||x.text.includes(q)));
+  const sub=rows.filter(x=>(!scope||(scope==='additions'&&x.extra)||(scope==='newhit'&&delta[x.id]&&x.level==='A')||(scope==='representatives'&&examples.includes(x.id)))&&(!only||picked.has(x.i))&&(!pilot||x.pilot)&&(!track||x.track===track)&&(!field||x.field===field)&&(!$('area').value||x.area===$('area').value)&&(!q||x.text.includes(q)));
   $('tabs').innerHTML=Object.entries(labels).map(([k,v])=>'<button data-level="'+k+'" aria-pressed="'+(k===level)+'">'+v+'<span>'+sub.filter(x=>!k||x.level===k).length+'</span></button>').join('');
   shown=sub.filter(x=>!level||x.level===level);
   $('list').innerHTML=shown.map(x=>{
     const selected=picked.has(x.i);
-    const targets=x.targets.map(k=>'<div class="task"><em>'+esc(k)+'</em><span>'+esc(titles[k])+'</span></div>').join('');
-    return '<tr class="'+(selected?'checked':'')+'"><td><input type="checkbox" aria-label="选择 '+esc(x.direction)+'" data-index="'+x.i+'" '+(selected?'checked':'')+'></td><td><small>'+esc(x.track)+' / '+esc(zh[x.field])+' / '+esc(zh[x.area])+'</small><b>'+esc(x.direction)+'</b><a href="'+esc(x.source)+'" target="_blank" rel="noopener" title="打开官网分类">'+esc(x.id)+' ↗</a></td><td><span class="tag '+x.level+'">'+labels[x.level]+'</span>'+(x.pilot?'<small class="test">简化版已测</small>':'')+'</td><td>'+(targets||'—')+'</td><td>'+esc(x.note)+'</td></tr>';
+    const targets=x.targets.map((k,pos)=>{
+      const link=x.extra?.find(entry=>entry.key===k);
+      let label=link?'<small class="addition">新增 · '+esc(stage[k])+' · '+labels[link.level]+'</small>':'';
+      if(scope==='representatives'&&pos===0)label='<small class="addition">代表题</small>'+label;
+      return '<div class="task"><em>'+esc(k)+'</em><span>'+esc(titles[k])+label+'</span></div>';
+    }).join('');
+    return '<tr class="'+(selected?'checked':'')+'"><td><input type="checkbox" aria-label="选择 '+esc(x.direction)+'" data-index="'+x.i+'" '+(selected?'checked':'')+'></td><td><small>'+esc(x.track)+' / '+esc(zh[x.field])+' / '+esc(zh[x.area])+'</small><b>'+esc(x.direction)+'</b><a href="'+esc(x.source)+'" target="_blank" rel="noopener" title="打开官网分类">'+esc(x.id)+' ↗</a></td><td><span class="tag '+x.level+'">'+labels[x.level]+'</span>'+(delta[x.id]?'<small class="test">原为'+labels[delta[x.id]]+'</small>':'')+(x.pilot?'<small class="test">简化版已测</small>':'')+'</td><td>'+(targets||'—')+'</td><td>'+esc(x.note)+'</td></tr>';
   }).join('');
   $('empty').hidden=shown.length!==0;
   $('global').classList.toggle('active',field===rows[0].field);
@@ -143,6 +154,9 @@ function toast(msg){
   timer=setTimeout(()=>{$('notice').hidden=true},2800);
 }
 function bind(){
+  for(const id of ['additions','newhit','representatives'])$(id).onclick=()=>{
+    const active=scope===id;reset();view='directions';scope=active?'':id;draw()
+  };
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){level=b.dataset.level;draw()}};
   $('views').onclick=e=>{
     const b=e.target.closest('button');if(!b||b.dataset.view===view)return;
@@ -180,8 +194,8 @@ function bind(){
     catch{$('url').value=url;$('fallback').hidden=false;$('url').select()}
   };
   $('export').onclick=()=>{
-    let lines=[['已选','赛道','领域','子领域','研究方向','方向 ID','匹配判断','候选编号与题目','简化试点','判断依据','官网','负责人','优先级','备注'],
-      ...shown.map(r=>[picked.has(r.i)?'是':'',r.track,r.field,r.area,r.direction,r.id,labels[r.level],r.targets.map(k=>k+' '+titles[k]).join(' | '),r.pilot?'是':'',r.note,r.source,'','',''])];
+    let lines=[['已选','赛道','领域','子领域','研究方向','方向 ID','匹配判断','候选编号与题目','简化试点','判断依据','官网','旧版判断','新增来源与关联程度','代表题','负责人','优先级','备注'],
+      ...shown.map(r=>[picked.has(r.i)?'是':'',r.track,r.field,r.area,r.direction,r.id,labels[r.level],r.targets.map(k=>k+' '+titles[k]).join(' | '),r.pilot?'是':'',r.note,r.source,labels[delta[r.id]||r.level],(r.extra||[]).map(t=>t.key+' '+stage[t.key]+' '+labels[t.level]).join(' | '),examples.includes(r.id)?r.targets[0]:'','','',''])];
     if(view!=='directions'){
       lines=[['赛道','大类','大类英文','小类','小类英文','候选情况','有直接候选的小类数','小类总数','直接候选方向数','方向总数','代表题编号','代表题名','代表方向ID','补题方向ID','补题建议（未验收）','数据来源','链接','负责人','优先级','备注'],
         ...groups.map(g=>{
@@ -198,10 +212,10 @@ function bind(){
   window.addEventListener('hashchange',readState);
 }
 async function start(){
-  const response=await fetch('catalog.json?v=2');
+  const response=await fetch('catalog.json?v=3');
   if(!response.ok)throw Error('catalog');
   const data=await response.json();
-  titles=data.titles;zh=data.zh;leads=data.leads;examples=data.examples;
+  titles=data.titles;zh=data.zh;leads=data.leads;examples=data.examples;stage=data.stage;delta=data.delta;
   rows=data.rows.map((x,i)=>({...x,i,text:[x.track,x.field,x.area,zh[x.field],zh[x.area],x.direction,x.id,x.note,...(leads[x.id]||[]),...x.targets.map(k=>k+' '+titles[k])].join(' ').toLowerCase()}));
   readState();bind();
 }

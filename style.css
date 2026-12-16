@@ -134,3 +134,11 @@ body[data-view=areas] .matrix td[data-n]{grid-column:span 2}
 .tools{padding-top:10px}.filters{margin-top:10px}.summary{margin:8px 0}
 #hint{padding:7px 10px;font-size:12px}
 }
+
+.scope{display:flex;background:#e7f0eb;padding:12px 16px;align-items:center;gap:14px;margin:12px 0 3px;justify-content:space-between;border-radius:8px}
+.scope b{font-size:14px;color:#185747}.scope span{font-size:13px;color:#425f59}
+.scope .buttons{flex-shrink:0}.scope button{font-size:13px;border-color:#b8d2c8;padding:7px 10px}
+.scope button.active{background:#125c51;color:white}
+.addition{display:block;font-size:12px;color:#136753}
+@media(max-width:1050px){.scope{display:block}.scope .buttons{margin-top:8px}}
+@media(max-width:550px){.scope{padding:8px}.scope .buttons{gap:4px}.scope button{padding:6px 5px;font-size:12px}.scope b{display:block}}
