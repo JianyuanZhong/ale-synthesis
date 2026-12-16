@@ -1,0 +1,646 @@
+(() => {
+  "use strict";
+
+  const DATA_URL = "./data/progress.json";
+  const STAGE_LABELS = {
+    S0_SCHEDULED: "S0 排产调度",
+    S1_SCOUT: "S1 题源检索",
+    S2_CARD_DESIGN: "S2 题卡设计",
+    S3_DIVERSITY_REVIEW: "S3 多样性审核",
+    S4_TASK_ARCHITECT: "S4 环境构建",
+    S5_PREFLIGHT: "S5 基础预检",
+    S6_DIFFICULTY_PROBE: "S6 Codex 难度探针",
+    S7_TECHNICAL_VALIDATION: "S7 内部技术验收",
+    S8_SCIENTIFIC_REVIEW: "S8 科学对抗审核",
+    S9_ALLOCATION: "S9 题库配池",
+    S10_COVERAGE_COMPLETE: "S10 覆盖完成",
+    SKIPPED_SAFETY: "生物安全跳过",
+    TOO_EASY_HARDENING: "过易加难中",
+    REPAIR_PENDING: "待退修",
+    FAILED_TECHNICAL: "技术失败",
+    BLOCKED: "已阻塞",
+    REJECTED: "已淘汰",
+  };
+  const ALLOC_LABELS = {
+    ALE_GOLD: "ALE Gold",
+    ALE_RESERVE: "ALE Reserve",
+    PARTNER_BENCHMARK: "兄弟 Benchmark",
+    TRAINING: "训练候选",
+    REPAIR: "退修池",
+    REJECTED: "隔离/淘汰",
+  };
+  const DIFF_LABELS = {
+    D4: "D4 · 0/3 极难",
+    D3: "D3 · 1/3 高难",
+    D2: "D2 · 2/3 中等",
+    D1: "D1 · 3/3 较易",
+    Unknown: "Unknown 待补跑",
+  };
+  const SAFETY_LABELS = {
+    safe: "可生产",
+    skipped_safety: "生物安全跳过",
+    needs_review: "待复核",
+  };
+
+  const state = {
+    data: null,
+    panel: "discipline",
+    level: "fields",
+    filters: { q: "", track: "", field: "", area: "", route: "", safety: "", cov: "" },
+    polling: true,
+    pollSeconds: 30,
+    countdown: 30,
+    timerId: null,
+  };
+
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (s) =>
+    String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  function fmtPct(num, den) {
+    if (!den) return "0.0%";
+    return `${((num / den) * 100).toFixed(1)}%`;
+  }
+
+  function fmtCost(v) {
+    return `$${Number(v || 0).toFixed(2)}`;
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    return d.toLocaleString("zh-CN", { hour12: false });
+  }
+
+  function numCell(v, kind = "") {
+    const n = Number(v || 0);
+    if (kind === "cost") {
+      return `<td class="num ${n > 0 ? "" : "num-zero"}">${fmtCost(n)}</td>`;
+    }
+    if (n === 0) return `<td class="num num-zero">0</td>`;
+    const cls = kind === "hi" ? "num-hi" : kind === "warn" ? "num-warn" : kind === "err" ? "num-err" : "";
+    return `<td class="num ${cls}">${n}</td>`;
+  }
+
+  function notify(msg) {
+    const el = $("#notice");
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.hidden = true; }, 2600);
+  }
+
+  async function fetchSnapshot(manual = false) {
+    try {
+      const resp = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const json = await resp.json();
+      state.data = json;
+      state.pollSeconds = Math.max(10, Number(json?.meta?.refresh_hint_s || 30));
+      state.countdown = state.pollSeconds;
+      populateDropdowns();
+      renderAll();
+      if (manual) notify("已刷新最新进度快照");
+    } catch (err) {
+      $("#live-dot").className = "dot err";
+      $("#live-label").textContent = `加载失败：${err.message}`;
+    }
+  }
+
+  function populateDropdowns() {
+    const d = state.data;
+    if (!d) return;
+    const fSel = $("#f-field");
+    const aSel = $("#f-area");
+    const curF = state.filters.field;
+    const curA = state.filters.area;
+
+    const fields = state.filters.track
+      ? d.fields.filter((f) => f.track === state.filters.track)
+      : d.fields;
+    fSel.innerHTML = `<option value="">全部大类 (${fields.length})</option>` +
+      fields.map((f) => `<option value="${esc(f.field_id)}">${esc(f.code)} · ${esc(f.name)}</option>`).join("");
+    fSel.value = fields.some((f) => f.field_id === curF) ? curF : "";
+    state.filters.field = fSel.value;
+
+    const areas = d.areas.filter((a) => {
+      if (state.filters.track && a.track !== state.filters.track) return false;
+      if (state.filters.field && a.field_id !== state.filters.field) return false;
+      return true;
+    });
+    aSel.innerHTML = `<option value="">全部小类 (${areas.length})</option>` +
+      areas.map((a) => `<option value="${esc(a.area_id)}">${esc(a.name)}</option>`).join("");
+    aSel.value = areas.some((a) => a.area_id === curA) ? curA : "";
+    state.filters.area = aSel.value;
+  }
+
+  function renderHeaderStatus() {
+    const d = state.data;
+    const s = d.summary;
+    const m = d.meta;
+    const live = s.active_workers > 0 || s.running_jobs > 0;
+    $("#live-dot").className = `dot ${live ? "live" : "idle"}`;
+    $("#live-label").textContent = live
+      ? "实时合成运行中"
+      : (m.data_mode === "live_db" ? "数据库已接入（当前空闲）" : "基线排产就绪（等待批次启动）");
+    $("#batch-meta").textContent = `批次：${m.batch?.batch_id || "—"} (${m.batch?.status || "—"})`;
+    $("#updated-at").textContent = `快照：${fmtTime(m.generated_at)}`;
+    $("#worker-badge").textContent = `活跃 Worker：${s.active_workers}${s.stale_workers ? ` / 失联 ${s.stale_workers}` : ""}`;
+    $("#worker-badge").className = `pill ${s.active_workers > 0 ? "ok" : "muted"}`;
+    $("#queue-badge").textContent = `作业：${s.running_jobs} 运行 / ${s.queued_jobs} 排队${s.failed_jobs ? ` / ${s.failed_jobs} 失败` : ""}`;
+    $("#queue-badge").className = `pill ${s.failed_jobs > 0 ? "warn" : (s.running_jobs > 0 ? "ok" : "muted")}`;
+    $("#privacy-note").textContent = m.privacy_notice || "";
+  }
+
+  function renderHero() {
+    const d = state.data;
+    const s = d.summary;
+    const m = s.metrics;
+    $("#kicker").textContent = `ALE V4 FULL-SCALE PRODUCTION · ${d.meta.taxonomy_version} · ${d.meta.host}`;
+    $("#hero-summary").innerHTML =
+      `共规划 <strong>${s.directions_total}</strong> 个研究方向（<strong>${s.fields_total}</strong> 大类 / <strong>${s.areas_total}</strong> 小类），` +
+      `安全可生产 <strong>${s.directions_safe}</strong> 个方向（首轮计划 <strong>${m.planned}</strong> 道独立候选题）。` +
+      `当前已产出合格题 <strong>${m.qualified}</strong> 道，覆盖 <strong>${s.fields_covered}/${s.fields_total}</strong> 大类、` +
+      `<strong>${s.areas_covered}/${s.areas_total}</strong> 小类、<strong>${s.directions_covered}/${s.directions_safe}</strong> 安全方向。`;
+
+    $("#safety-pills").innerHTML = [
+      `<span class="pill ok">可生产 Safe：${s.directions_safe}</span>`,
+      `<span class="pill danger">生物安全跳过：${s.directions_skipped_safety}</span>`,
+      `<span class="pill warn">待人工复核：${s.directions_needs_review}</span>`,
+      `<span class="pill muted">路线分布 A:${s.routes.A} · B:${s.routes.B} · P:${s.routes.P} · C:${s.routes.C} · R:${s.routes.R}</span>`,
+    ].join("");
+
+    $("#track-bars").innerHTML = d.tracks.map((tr) => {
+      const pct = tr.directions_safe ? (tr.directions_covered / tr.directions_safe) * 100 : 0;
+      return `<button type="button" class="track-row" data-track-jump="${esc(tr.track)}">
+        <b>${esc(tr.track)}</b>
+        <span class="bar ${tr.track === "Biology" ? "bio" : ""}"><i style="width:${pct.toFixed(1)}%"></i></span>
+        <strong>${tr.directions_covered} <small>/ ${tr.directions_safe} (${pct.toFixed(1)}%)</small></strong>
+      </button>`;
+    }).join("");
+
+    document.querySelectorAll("[data-track-jump]").forEach((btn) => {
+      btn.onclick = () => {
+        state.filters.track = btn.dataset.trackJump;
+        state.filters.field = "";
+        state.filters.area = "";
+        $("#f-track").value = state.filters.track;
+        populateDropdowns();
+        renderDiscipline();
+      };
+    });
+  }
+
+  function renderKPIs() {
+    const m = state.data.summary.metrics;
+    const s = state.data.summary;
+    const items = [
+      ["Planned 计划题数", m.planned, `安全方向 ${s.directions_safe} × 5`, ""],
+      ["Designed 已设计题卡", m.designed, fmtPct(m.designed, m.planned), ""],
+      ["Built 已构建题包", m.built, fmtPct(m.built, m.planned), ""],
+      ["Probe Ready 待探针", m.probe_ready, "通过 S5 预检", ""],
+      ["Probe Passed 难度达标", m.probe_passed, "通过 S6 Codex 探针", "accent"],
+      ["Too Easy 过易待加难", m.too_easy, `累计加难 ${s.hardening_rounds_total} 轮`, m.too_easy ? "warn" : ""],
+      ["Technical Passed 技术通过", m.technical_passed, "通过 S7 T01–T16", "accent"],
+      ["Scientific Passed 科学通过", m.scientific_passed, "通过 S8 对抗审核", "accent"],
+      ["Qualified 最终合格", m.qualified, `覆盖 ${s.directions_covered} 方向`, "accent"],
+      ["ALE Selected 主榜", m.ale_selected, "ALE Gold", "accent"],
+      ["ALE Reserve 储备", m.ale_reserve, "替换与更新池", ""],
+      ["Partner Reserved 兄弟榜", m.partner_reserved, "SLE 等共享候选", ""],
+      ["Training Eligible 训练池", m.training_eligible, "题族隔离合规", ""],
+      ["Cost 累计消耗", fmtCost(m.cost_usd), `技术重试 ${s.technical_retries_total} 次`, ""],
+      ["Blocked 阻塞数", m.blocked, `退修 ${s.repair_rounds_total} 轮`, m.blocked ? "danger" : ""],
+    ];
+    $("#kpi-grid").innerHTML = items.map(([label, val, sub, cls]) =>
+      `<div class="kpi ${cls}">
+        <span class="k-label">${esc(label)}</span>
+        <span class="k-val">${esc(val)}</span>
+        <span class="k-sub">${esc(sub)}</span>
+      </div>`
+    ).join("");
+  }
+
+  function renderAnalytics() {
+    const d = state.data;
+    const maxFunnel = Math.max(1, ...d.funnel.map((x) => x.count));
+    $("#funnel-chart").innerHTML = d.funnel.map((x) => {
+      const w = (x.count / maxFunnel) * 100;
+      const cls = x.stage === "BLOCKED" || x.stage === "REJECTED" || x.stage === "FAILED_TECHNICAL"
+        ? "danger"
+        : (x.kind === "control" ? "control" : "");
+      return `<div class="bar-item ${cls}">
+        <span class="b-name" title="${esc(x.stage)}">${esc(STAGE_LABELS[x.stage] || x.stage)}</span>
+        <span class="b-track"><span class="b-fill" style="width:${w.toFixed(1)}%"></span></span>
+        <span class="b-num">${x.count}</span>
+      </div>`;
+    }).join("");
+
+    const diffEntries = Object.entries(d.difficulty);
+    const maxDiff = Math.max(1, ...diffEntries.map(([, v]) => v));
+    $("#difficulty-chart").innerHTML = diffEntries.map(([k, v]) => {
+      const cls = k === "D1" ? "control" : (k === "Unknown" ? "bio" : "");
+      return `<div class="bar-item ${cls}">
+        <span class="b-name">${esc(DIFF_LABELS[k] || k)}</span>
+        <span class="b-track"><span class="b-fill" style="width:${((v / maxDiff) * 100).toFixed(1)}%"></span></span>
+        <span class="b-num">${v}</span>
+      </div>`;
+    }).join("");
+
+    const allocEntries = Object.entries(d.allocations);
+    const maxAlloc = Math.max(1, ...allocEntries.map(([, v]) => v));
+    $("#allocation-chart").innerHTML = allocEntries.map(([k, v]) => {
+      const cls = k === "REJECTED" ? "danger" : (k === "REPAIR" ? "control" : (k === "PARTNER_BENCHMARK" ? "bio" : ""));
+      return `<div class="bar-item ${cls}">
+        <span class="b-name">${esc(ALLOC_LABELS[k] || k)}</span>
+        <span class="b-track"><span class="b-fill" style="width:${((v / maxAlloc) * 100).toFixed(1)}%"></span></span>
+        <span class="b-num">${v}</span>
+      </div>`;
+    }).join("");
+
+    const s = d.summary;
+    $("#loop-counters").innerHTML =
+      `<span>自动加难累计 <b>${s.hardening_rounds_total}</b> 轮</span>` +
+      `<span>自动退修累计 <b>${s.repair_rounds_total}</b> 轮</span>` +
+      `<span>技术重试累计 <b>${s.technical_retries_total}</b> 次</span>`;
+  }
+
+  function filteredDirections() {
+    const f = state.filters;
+    const q = f.q.trim().toLowerCase();
+    return state.data.directions.filter((r) => {
+      if (f.track && r.track !== f.track) return false;
+      if (f.field && r.field_id !== f.field) return false;
+      if (f.area && r.area_id !== f.area) return false;
+      if (f.route && r.route !== f.route) return false;
+      if (f.safety && r.safety_status !== f.safety) return false;
+      if (f.cov === "covered" && r.metrics.qualified <= 0) return false;
+      if (f.cov === "uncovered_safe" && !(r.safety_status === "safe" && r.metrics.qualified === 0)) return false;
+      if (f.cov === "has_blocked" && r.metrics.blocked <= 0) return false;
+      if (f.cov === "in_progress" && (r.metrics.designed + r.metrics.built + r.metrics.probe_ready) <= 0) return false;
+      if (q) {
+        const hay = `${r.direction_id} ${r.direction_name} ${r.field_name} ${r.area_name} ${r.route} ${r.safety_status} ${(r.blocked_reasons || []).join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderTrail() {
+    const parts = [];
+    if (state.filters.track) parts.push(`赛道：<b>${esc(state.filters.track)}</b>`);
+    if (state.filters.field) {
+      const fo = state.data.fields.find((x) => x.field_id === state.filters.field);
+      if (fo) parts.push(`大类：<b>${esc(fo.name)}</b>`);
+    }
+    if (state.filters.area) {
+      const ao = state.data.areas.find((x) => x.area_id === state.filters.area);
+      if (ao) parts.push(`小类：<b>${esc(ao.name)}</b>`);
+    }
+    $("#trail").innerHTML = parts.length
+      ? `当前路径：${parts.join(" › ")} <button type="button" class="plain" id="clear-trail">返回全量</button>`
+      : "";
+    const clr = $("#clear-trail");
+    if (clr) {
+      clr.onclick = () => {
+        state.filters.track = "";
+        state.filters.field = "";
+        state.filters.area = "";
+        $("#f-track").value = "";
+        populateDropdowns();
+        renderDiscipline();
+      };
+    }
+  }
+
+  function metricHeaders() {
+    return `
+      <th class="num">Planned</th>
+      <th class="num">Designed</th>
+      <th class="num">Built</th>
+      <th class="num">Probe Ready</th>
+      <th class="num">Probe Pass</th>
+      <th class="num">Too Easy</th>
+      <th class="num">Tech Pass</th>
+      <th class="num">Sci Pass</th>
+      <th class="num">Qualified</th>
+      <th class="num">ALE</th>
+      <th class="num">Reserve</th>
+      <th class="num">Partner</th>
+      <th class="num">Training</th>
+      <th class="num">Cost</th>
+      <th class="num">Blocked</th>
+    `;
+  }
+
+  function metricCells(m) {
+    return (
+      numCell(m.planned) +
+      numCell(m.designed) +
+      numCell(m.built) +
+      numCell(m.probe_ready) +
+      numCell(m.probe_passed, "hi") +
+      numCell(m.too_easy, "warn") +
+      numCell(m.technical_passed, "hi") +
+      numCell(m.scientific_passed, "hi") +
+      numCell(m.qualified, "hi") +
+      numCell(m.ale_selected, "hi") +
+      numCell(m.ale_reserve) +
+      numCell(m.partner_reserved) +
+      numCell(m.training_eligible) +
+      numCell(m.cost_usd, "cost") +
+      numCell(m.blocked, "err")
+    );
+  }
+
+  function renderDiscipline() {
+    const d = state.data;
+    const s = d.summary;
+    $("#cnt-fields").textContent = `${s.fields_covered} / ${s.fields_total}`;
+    $("#pct-fields").textContent = fmtPct(s.fields_covered, s.fields_total);
+    $("#cnt-areas").textContent = `${s.areas_covered} / ${s.areas_total}`;
+    $("#pct-areas").textContent = fmtPct(s.areas_covered, s.areas_total);
+    $("#cnt-directions").textContent = `${s.directions_covered} / ${s.directions_safe}`;
+    $("#pct-directions").textContent = `${fmtPct(s.directions_covered, s.directions_safe)} (总 ${s.directions_total})`;
+
+    document.querySelectorAll("#level-views button").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.level === state.level));
+    });
+
+    renderTrail();
+    const dirs = filteredDirections();
+    const dirSet = new Set(dirs.map((x) => x.direction_id));
+
+    const thead = $("#discipline-head");
+    const tbody = $("#discipline-body");
+    let rowsHtml = "";
+    let shownCount = 0;
+
+    if (state.level === "fields") {
+      thead.innerHTML = `<tr><th>大类 (Field)</th><th>赛道</th><th class="num">方向覆盖 (合格/安全/总)</th><th class="num">跳过/待审</th>${metricHeaders()}</tr>`;
+      const visibleFields = d.fields.filter((f) =>
+        dirs.some((r) => r.field_id === f.field_id)
+      );
+      shownCount = visibleFields.length;
+      rowsHtml = visibleFields.map((f) => `<tr>
+        <td class="name-col">
+          <button type="button" class="drill" data-drill-field="${esc(f.field_id)}">${esc(f.code)} · ${esc(f.name)} →</button>
+          <small>${f.areas_covered}/${f.areas_total} 小类已覆盖</small>
+        </td>
+        <td><span class="tag ${esc(f.track)}">${esc(f.track)}</span></td>
+        <td class="num"><b>${f.directions_covered}</b> / ${f.directions_safe} <small>(${f.directions_total})</small></td>
+        <td class="num">${f.directions_skipped_safety} / ${f.directions_needs_review}</td>
+        ${metricCells(f.metrics)}
+      </tr>`).join("");
+    } else if (state.level === "areas") {
+      thead.innerHTML = `<tr><th>小类 (Area)</th><th>所属大类</th><th class="num">方向覆盖 (合格/安全/总)</th><th class="num">跳过/待审</th>${metricHeaders()}</tr>`;
+      const visibleAreas = d.areas.filter((a) =>
+        dirs.some((r) => r.area_id === a.area_id)
+      );
+      shownCount = visibleAreas.length;
+      rowsHtml = visibleAreas.map((a) => `<tr>
+        <td class="name-col">
+          <button type="button" class="drill" data-drill-area="${esc(a.area_id)}" data-parent-field="${esc(a.field_id)}">${esc(a.name)} →</button>
+          <small>${esc(a.code)}</small>
+        </td>
+        <td><span class="tag ${esc(a.track)}">${esc(a.track)}</span> ${esc(a.field_name)}</td>
+        <td class="num"><b>${a.directions_covered}</b> / ${a.directions_safe} <small>(${a.directions_total})</small></td>
+        <td class="num">${a.directions_skipped_safety} / ${a.directions_needs_review}</td>
+        ${metricCells(a.metrics)}
+      </tr>`).join("");
+    } else {
+      thead.innerHTML = `<tr><th>研究方向 (Direction)</th><th>路线 / 安全</th><th>难度分布</th>${metricHeaders()}<th>阻塞 / 备注</th></tr>`;
+      shownCount = dirs.length;
+      rowsHtml = dirs.map((r) => {
+        const dc = r.difficulty_counts || {};
+        const diffStr = Object.entries(dc).filter(([, v]) => v > 0).map(([k, v]) => `${k}:${v}`).join(" ") || "—";
+        const rowCls = r.safety_status === "skipped_safety" ? "row-skipped" : (r.safety_status === "needs_review" ? "row-review" : "");
+        const note = r.blocked_reasons?.length ? r.blocked_reasons.join("; ") : (r.safety_status !== "safe" ? r.safety_rationale : (r.direction_status || "—"));
+        return `<tr class="${rowCls}">
+          <td class="name-col">
+            <b>${esc(r.direction_name)}</b>
+            <small>${esc(r.direction_id)} · ${esc(r.field_name)} / ${esc(r.area_name)}</small>
+          </td>
+          <td>
+            <span class="tag ${esc(r.route)}">${esc(r.route)}</span>
+            <span class="tag ${esc(r.safety_status)}">${esc(SAFETY_LABELS[r.safety_status] || r.safety_status)}</span>
+          </td>
+          <td><code>${esc(diffStr)}</code></td>
+          ${metricCells(r.metrics)}
+          <td class="name-col"><small>${esc(note)}</small></td>
+        </tr>`;
+      }).join("");
+    }
+
+    tbody.innerHTML = rowsHtml;
+    $("#empty-state").hidden = shownCount > 0;
+    $("#table-count").textContent =
+      `当前显示 ${shownCount} 条${state.level === "fields" ? "大类" : state.level === "areas" ? "小类" : "研究方向"}（匹配方向 ${dirSet.size} / ${s.directions_total}）`;
+
+    tbody.querySelectorAll("[data-drill-field]").forEach((btn) => {
+      btn.onclick = () => {
+        state.filters.field = btn.dataset.drillField;
+        state.filters.area = "";
+        state.level = "areas";
+        populateDropdowns();
+        renderDiscipline();
+      };
+    });
+    tbody.querySelectorAll("[data-drill-area]").forEach((btn) => {
+      btn.onclick = () => {
+        state.filters.field = btn.dataset.parentField;
+        state.filters.area = btn.dataset.drillArea;
+        state.level = "directions";
+        populateDropdowns();
+        renderDiscipline();
+      };
+    });
+  }
+
+  function renderCapabilityPanel() {
+    const d = state.data;
+    const slots = d.capabilities.q_slots || [];
+    const maxSlot = Math.max(1, ...slots.map((x) => x.count));
+    $("#qslot-chart").innerHTML = slots.map((x) =>
+      `<div class="bar-item">
+        <span class="b-name"><b>${esc(x.slot)}</b> · ${esc(x.label)}</span>
+        <span class="b-track"><span class="b-fill" style="width:${((x.count / maxSlot) * 100).toFixed(1)}%"></span></span>
+        <span class="b-num">${x.count}</span>
+      </div>`
+    ).join("");
+
+    $("#queue-body").innerHTML = (d.queues || []).map((q) =>
+      `<tr>
+        <td><code>${esc(q.queue)}</code></td>
+        ${numCell(q.queued, "warn")}
+        ${numCell(q.running, "hi")}
+        ${numCell(q.done)}
+        ${numCell(q.failed, "err")}
+      </tr>`
+    ).join("");
+
+    const caps = d.capabilities.top_capabilities || [];
+    $("#cap-tags").innerHTML = caps.length
+      ? caps.map((c) => `<span class="pill muted">${esc(c.name)} <b>${c.count}</b></span>`).join("")
+      : `<div class="empty">任务进入 S2/S3 后将在此展示科研能力标签分布。</div>`;
+
+    const workers = d.workers || [];
+    $("#worker-body").innerHTML = workers.length
+      ? workers.map((w) => `<tr>
+          <td><code>${esc(w.worker_id)}</code></td>
+          <td>${esc(w.hostname)}</td>
+          <td><span class="pill ${w.status === "active" ? "ok" : (w.status === "stale" ? "danger" : "muted")}">${esc(w.status)}</span></td>
+          <td><small>${esc((w.queues || []).join(", "))}</small></td>
+          <td>${esc(fmtTime(w.last_heartbeat_at))} <small>(${w.age_seconds}s前)</small></td>
+          <td><code>${esc(w.current_job_id || "—")}</code></td>
+        </tr>`).join("")
+      : `<tr><td colspan="6" class="empty">当前尚无注册 Worker 心跳记录。</td></tr>`;
+
+    const checks = d.validation_checks || [];
+    $("#validation-checks").innerHTML = checks.length
+      ? checks.map((c) => {
+          const tot = c.passed + c.failed;
+          return `<div class="check-box"><b>${esc(c.code)}</b><div>通过 ${c.passed} / ${tot} (${fmtPct(c.passed, tot)})</div></div>`;
+        }).join("")
+      : `<div class="empty">任务完成 S7 内部技术验收（T01–T16）后将在此展示单项通过率。</div>`;
+  }
+
+  function renderQualityPanel() {
+    const d = state.data;
+    const blocked = d.directions
+      .filter((r) => r.metrics.blocked > 0)
+      .sort((a, b) => b.metrics.blocked - a.metrics.blocked);
+    $("#blocked-list").innerHTML = blocked.length
+      ? blocked.map((r) => `<div class="event-row">
+          <div><b>${esc(r.direction_name)}</b> <small>(${esc(r.direction_id)})</small><br><small>${esc((r.blocked_reasons || []).join(" | "))}</small></div>
+          <span class="pill danger">阻塞 ${r.metrics.blocked}</span>
+        </div>`).join("")
+      : `<div class="empty">当前没有阻塞方向。</div>`;
+
+    const events = d.recent_events || [];
+    $("#events-list").innerHTML = events.length
+      ? events.map((ev) => `<div class="event-row">
+          <div><code>${esc(ev.task_id)}</code> · ${esc(STAGE_LABELS[ev.from_stage] || ev.from_stage)} → <b>${esc(STAGE_LABELS[ev.to_stage] || ev.to_stage)}</b></div>
+          <small>${esc(fmtTime(ev.created_at))}</small>
+        </div>`).join("")
+      : `<div class="empty">暂无阶段流转事件；远端 Worker 启动后将自动显示实时状态跃迁。</div>`;
+
+    const auditDirs = d.directions.filter((r) => r.safety_status !== "safe");
+    $("#safety-audit-body").innerHTML = auditDirs.map((r) =>
+      `<tr class="${r.safety_status === "skipped_safety" ? "row-skipped" : "row-review"}">
+        <td><code>${esc(r.direction_id)}</code></td>
+        <td><span class="tag ${esc(r.track)}">${esc(r.track)}</span> ${esc(r.field_name)}</td>
+        <td>${esc(r.direction_name)}</td>
+        <td><span class="tag ${esc(r.route)}">${esc(r.route)}</span></td>
+        <td><span class="tag ${esc(r.safety_status)}">${esc(SAFETY_LABELS[r.safety_status] || r.safety_status)}</span></td>
+        <td><small>${esc(r.safety_rationale)}</small></td>
+      </tr>`
+    ).join("");
+  }
+
+  function exportCSV() {
+    const dirs = filteredDirections();
+    const header = [
+      "direction_id", "track", "field", "area", "direction", "route", "safety_status",
+      "planned", "designed", "built", "probe_ready", "probe_passed", "too_easy",
+      "technical_passed", "scientific_passed", "qualified", "ale_selected", "ale_reserve",
+      "partner_reserved", "training_eligible", "cost_usd", "blocked", "updated_at",
+    ];
+    const rows = dirs.map((r) => {
+      const m = r.metrics;
+      return [
+        r.direction_id, r.track, r.field_name, r.area_name, r.direction_name, r.route, r.safety_status,
+        m.planned, m.designed, m.built, m.probe_ready, m.probe_passed, m.too_easy,
+        m.technical_passed, m.scientific_passed, m.qualified, m.ale_selected, m.ale_reserve,
+        m.partner_reserved, m.training_eligible, m.cost_usd, m.blocked, r.updated_at,
+      ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",");
+    });
+    const csv = "\uFEFF" + [header.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `ale-progress-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    notify(`已导出 ${dirs.length} 个方向的 CSV`);
+  }
+
+  function renderAll() {
+    if (!state.data) return;
+    renderHeaderStatus();
+    renderHero();
+    renderKPIs();
+    renderAnalytics();
+    renderDiscipline();
+    renderCapabilityPanel();
+    renderQualityPanel();
+  }
+
+  function resetFilters() {
+    state.filters = { q: "", track: "", field: "", area: "", route: "", safety: "", cov: "" };
+    $("#q").value = "";
+    $("#f-track").value = "";
+    $("#f-route").value = "";
+    $("#f-safety").value = "";
+    $("#f-cov").value = "";
+    populateDropdowns();
+    renderDiscipline();
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".main-tabs button").forEach((btn) => {
+      btn.onclick = () => {
+        state.panel = btn.dataset.panel;
+        document.querySelectorAll(".main-tabs button").forEach((b) =>
+          b.setAttribute("aria-selected", String(b === btn))
+        );
+        ["discipline", "capability", "quality"].forEach((p) => {
+          $(`#panel-${p}`).hidden = p !== state.panel;
+        });
+      };
+    });
+
+    document.querySelectorAll("#level-views button").forEach((btn) => {
+      btn.onclick = () => {
+        state.level = btn.dataset.level;
+        renderDiscipline();
+      };
+    });
+
+    $("#q").oninput = (e) => { state.filters.q = e.target.value; renderDiscipline(); };
+    $("#f-track").onchange = (e) => { state.filters.track = e.target.value; state.filters.field = ""; state.filters.area = ""; populateDropdowns(); renderDiscipline(); };
+    $("#f-field").onchange = (e) => { state.filters.field = e.target.value; state.filters.area = ""; populateDropdowns(); renderDiscipline(); };
+    $("#f-area").onchange = (e) => { state.filters.area = e.target.value; renderDiscipline(); };
+    $("#f-route").onchange = (e) => { state.filters.route = e.target.value; renderDiscipline(); };
+    $("#f-safety").onchange = (e) => { state.filters.safety = e.target.value; renderDiscipline(); };
+    $("#f-cov").onchange = (e) => { state.filters.cov = e.target.value; renderDiscipline(); };
+    $("#reset-filters").onclick = resetFilters;
+    $("#empty-reset").onclick = resetFilters;
+    $("#export-csv").onclick = exportCSV;
+    $("#refresh-now").onclick = () => fetchSnapshot(true);
+
+    $("#toggle-poll").onclick = () => {
+      state.polling = !state.polling;
+      $("#toggle-poll").textContent = state.polling
+        ? `暂停自动刷新 (${state.countdown}s)`
+        : "已暂停自动刷新（点击恢复）";
+    };
+
+    state.timerId = setInterval(() => {
+      if (!state.polling) return;
+      state.countdown -= 1;
+      if (state.countdown <= 0) {
+        fetchSnapshot(false);
+      } else {
+        $("#toggle-poll").textContent = `暂停自动刷新 (${state.countdown}s)`;
+      }
+    }, 1000);
+  }
+
+  bindEvents();
+  fetchSnapshot(false);
+})();
