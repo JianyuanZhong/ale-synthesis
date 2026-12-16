@@ -1,0 +1,3282 @@
+{
+ "rows": [
+  {
+   "track": "Health",
+   "field": "Global and Environmental Health",
+   "area": "Burden of disease",
+   "direction": "Burden estimation and life tables",
+   "id": "global.burden.gbd",
+   "level": "B",
+   "source": "https://ale-health.org/#global-health",
+   "note": "有模拟人群和健康效用模型，仍需年龄别死亡率、寿命表及独立负担核算。",
+   "targets": [
+    "T01"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Global and Environmental Health",
+   "area": "Burden of disease",
+   "direction": "Verbal autopsy and vital registration",
+   "id": "global.burden.verbal",
+   "level": "C",
+   "source": "https://ale-health.org/#global-health",
+   "note": "缺死因登记或口述死因样本、编码体系和盲审标签。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Global and Environmental Health",
+   "area": "Environmental and occupational exposure",
+   "direction": "Air pollution and exposure modelling",
+   "id": "global.environ.airpoll",
+   "level": "B",
+   "source": "https://ale-health.org/#global-health",
+   "note": "大气臭氧层析可借用反演框架，缺地表污染、人口空间权重与暴露真值。",
+   "targets": [
+    "T02"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Global and Environmental Health",
+   "area": "Environmental and occupational exposure",
+   "direction": "Climate and heat-related health",
+   "id": "global.environ.climate",
+   "level": "C",
+   "source": "https://ale-health.org/#global-health",
+   "note": "需要有时空和滞后定义的热暴露及群体结局，单有气象序列不足。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Global and Environmental Health",
+   "area": "Environmental and occupational exposure",
+   "direction": "Occupational hazard and injury",
+   "id": "global.environ.occup",
+   "level": "C",
+   "source": "https://ale-health.org/#global-health",
+   "note": "缺行业暴露、工时分母及伤害结局的配对数据。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Global and Environmental Health",
+   "area": "Nutrition and lifestyle",
+   "direction": "Dietary assessment and intake modelling",
+   "id": "global.nutr.dietassess",
+   "level": "C",
+   "source": "https://ale-health.org/#global-health",
+   "note": "缺重复膳食回忆或食物成分表与校准参照。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Global and Environmental Health",
+   "area": "Nutrition and lifestyle",
+   "direction": "Physical activity measurement",
+   "id": "global.nutr.physact",
+   "level": "A",
+   "source": "https://ale-health.org/#global-health",
+   "note": "腕表加速度和角速度已有跨动作留出。可按会话隔离，测量误差与活动量误差需分别评分。",
+   "targets": [
+    "T03"
+   ],
+   "pilot": true
+  },
+  {
+   "track": "Health",
+   "field": "Global and Environmental Health",
+   "area": "Health behaviour and intervention",
+   "direction": "Cluster-randomised field trials",
+   "id": "global.behavint.trialcluster",
+   "level": "B",
+   "source": "https://ale-health.org/#global-health",
+   "note": "原题按医院追访但按人随机。需另做整群分配、簇内相关与覆盖率检验。",
+   "targets": [
+    "T04"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Global and Environmental Health",
+   "area": "Health in low-resource settings",
+   "direction": "Maternal and child health programmes",
+   "id": "global.lmic.mch",
+   "level": "C",
+   "source": "https://ale-health.org/#global-health",
+   "note": "需要母婴项目覆盖率、服务可及性和随访结果。新生儿脑电题无法评估项目成效。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Epidemiology and Causal Inference",
+   "area": "Observational study design",
+   "direction": "Cohort and case-control design",
+   "id": "epi.design.cohortcc",
+   "level": "B",
+   "source": "https://ale-health.org/#epidemiology",
+   "note": "有队列研究入口，缺明确病例定义、抽样框及可复核队列流图。",
+   "targets": [
+    "T05"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Epidemiology and Causal Inference",
+   "area": "Observational study design",
+   "direction": "Target trial emulation",
+   "id": "epi.design.target",
+   "level": "B",
+   "source": "https://ale-health.org/#epidemiology",
+   "note": "现有个体效应基准可借用，需增加入组时点、策略和随访规则。",
+   "targets": [
+    "T06"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Epidemiology and Causal Inference",
+   "area": "Observational study design",
+   "direction": "Self-controlled and case-crossover designs",
+   "id": "epi.design.selfcontrol",
+   "level": "C",
+   "source": "https://ale-health.org/#epidemiology",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Epidemiology and Causal Inference",
+   "area": "Bias, confounding and sensitivity",
+   "direction": "Propensity scores and weighting",
+   "id": "epi.bias.ps",
+   "level": "B",
+   "source": "https://ale-health.org/#epidemiology",
+   "note": "已有吸烟人群匹配与平衡评价，原方法为距离匹配，需另加倾向评分或加权。",
+   "targets": [
+    "T07"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Epidemiology and Causal Inference",
+   "area": "Bias, confounding and sensitivity",
+   "direction": "Instrumental variables and Mendelian randomisation",
+   "id": "epi.bias.iv",
+   "level": "A",
+   "source": "https://ale-health.org/#epidemiology",
+   "note": "已有孟德尔随机化、数据协调与敏感性核验。可按研究留出并重算聚合效应。",
+   "targets": [
+    "T08"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Epidemiology and Causal Inference",
+   "area": "Bias, confounding and sensitivity",
+   "direction": "Quantitative bias analysis and E-values",
+   "id": "epi.bias.quantbias",
+   "level": "B",
+   "source": "https://ale-health.org/#epidemiology",
+   "note": "有已知反事实基准，需额外定义偏倚模型及敏感性指标。",
+   "targets": [
+    "T06"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Epidemiology and Causal Inference",
+   "area": "Surveillance and outbreak investigation",
+   "direction": "Syndromic and wastewater surveillance",
+   "id": "epi.surveil.syndromic",
+   "level": "C",
+   "source": "https://ale-health.org/#epidemiology",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Epidemiology and Causal Inference",
+   "area": "Surveillance and outbreak investigation",
+   "direction": "Outbreak detection and contact tracing",
+   "id": "epi.surveil.outbreak",
+   "level": "C",
+   "source": "https://ale-health.org/#epidemiology",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Epidemiology and Causal Inference",
+   "area": "Infectious disease modelling",
+   "direction": "Compartmental and agent-based models",
+   "id": "epi.idmodel.compart",
+   "level": "B",
+   "source": "https://ale-health.org/#epidemiology",
+   "note": "原题只评短期预测，未要求或识别指定机制。",
+   "targets": [
+    "T09"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Epidemiology and Causal Inference",
+   "area": "Infectious disease modelling",
+   "direction": "Short-term epidemic forecasting",
+   "id": "epi.idmodel.forecast",
+   "level": "A",
+   "source": "https://ale-health.org/#epidemiology",
+   "note": "已有历史起点及概率预测评分。改造限于冻结的历史汇总序列，按时间切分。",
+   "targets": [
+    "T09"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Epidemiology and Causal Inference",
+   "area": "Infectious disease modelling",
+   "direction": "Genomic epidemiology and transmission trees",
+   "id": "epi.idmodel.genomicepi",
+   "level": "C",
+   "source": "https://ale-health.org/#epidemiology",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Epidemiology and Causal Inference",
+   "area": "Evidence synthesis",
+   "direction": "Meta-analysis and network meta-analysis",
+   "id": "epi.synth.meta",
+   "level": "A",
+   "source": "https://ale-health.org/#epidemiology",
+   "note": "已有临床研究汇总与预测模型荟萃分析工作流。需移植 GUI 评分并处理研究间异质性。",
+   "targets": [
+    "T10",
+    "T11"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Randomised trial design",
+   "direction": "Randomisation, blinding and allocation",
+   "id": "trials.rct.alloc",
+   "level": "B",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "有析因试验和分配信息，需另设随机化与盲法审计目标。",
+   "targets": [
+    "T04"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Randomised trial design",
+   "direction": "Non-inferiority and equivalence design",
+   "id": "trials.rct.ninf",
+   "level": "C",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Randomised trial design",
+   "direction": "Pragmatic and registry-based trials",
+   "id": "trials.rct.pragmatic",
+   "level": "B",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "登记表汇总可借用，缺注册试验的分配规则和可核对终点。",
+   "targets": [
+    "T12"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Adaptive and platform trials",
+   "direction": "Interim analysis and stopping rules",
+   "id": "trials.adapt.interim",
+   "level": "A",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "有成组序贯试验模拟和方案约束。替换预置结果，按不同信息时点重算停试特性。",
+   "targets": [
+    "T13"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Adaptive and platform trials",
+   "direction": "Master protocols and platform trials",
+   "id": "trials.adapt.platform",
+   "level": "C",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Adaptive and platform trials",
+   "direction": "Bayesian adaptive randomisation",
+   "id": "trials.adapt.bayesadapt",
+   "level": "C",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Real-world evidence and external controls",
+   "direction": "External and synthetic control arms",
+   "id": "trials.rwe.extctrl",
+   "level": "B",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "有反事实比较基础，缺独立外部队列和可比性检验。",
+   "targets": [
+    "T06"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Real-world evidence and external controls",
+   "direction": "Fitness-for-purpose of real-world data",
+   "id": "trials.rwe.rwdfit",
+   "level": "B",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "可用不同数据可用性与追访场景测试偏倚，尚缺数据适用性判据。",
+   "targets": [
+    "T14",
+    "T15"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Endpoints and patient-reported outcomes",
+   "direction": "Surrogate endpoint validation",
+   "id": "trials.endpoint.surrogate",
+   "level": "C",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Endpoints and patient-reported outcomes",
+   "direction": "PRO instrument development and scoring",
+   "id": "trials.endpoint.pro",
+   "level": "C",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Endpoints and patient-reported outcomes",
+   "direction": "Composite endpoints and win ratios",
+   "id": "trials.endpoint.compositeep",
+   "level": "C",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Conduct, monitoring and analysis",
+   "direction": "Statistical analysis plans and estimands",
+   "id": "trials.conduct.sap",
+   "level": "A",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "原题含预定义估计目标与多重检验。按追访批次和估计目标验算。",
+   "targets": [
+    "T04"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Conduct, monitoring and analysis",
+   "direction": "Missing data and intercurrent events",
+   "id": "trials.conduct.missing",
+   "level": "A",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "缺失随访能形成受预算约束的补查任务。需保留原始结局和封存评估。",
+   "targets": [
+    "T04",
+    "T15"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Trials and Evidence Generation",
+   "area": "Conduct, monitoring and analysis",
+   "direction": "Safety monitoring and risk-based review",
+   "id": "trials.conduct.dsmb",
+   "level": "C",
+   "source": "https://ale-health.org/#clinical-trials",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Health Informatics and Clinical AI",
+   "area": "EHR data modelling and phenotyping",
+   "direction": "Computable phenotypes and validation",
+   "id": "informatics.ehrmodel.phenotype",
+   "level": "B",
+   "source": "https://ale-health.org/#health-informatics",
+   "note": "有明确术后结局定义，需加独立表型标注及定义一致性验证。",
+   "targets": [
+    "T16"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Health Informatics and Clinical AI",
+   "area": "EHR data modelling and phenotyping",
+   "direction": "Missingness and informed presence bias",
+   "id": "informatics.ehrmodel.ehrbias",
+   "level": "A",
+   "source": "https://ale-health.org/#health-informatics",
+   "note": "两题指向可用性和随访差异。保持时点一致并独立计算偏差。",
+   "targets": [
+    "T14",
+    "T15"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Health Informatics and Clinical AI",
+   "area": "EHR data modelling and phenotyping",
+   "direction": "Common data models and federated queries",
+   "id": "informatics.ehrmodel.omop",
+   "level": "C",
+   "source": "https://ale-health.org/#health-informatics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Health Informatics and Clinical AI",
+   "area": "Clinical prediction models",
+   "direction": "Risk model development and calibration",
+   "id": "informatics.predict.riskmodel",
+   "level": "A",
+   "source": "https://ale-health.org/#health-informatics",
+   "note": "生存风险与术中风险都有候选任务，补预测校准和分层验证。",
+   "targets": [
+    "T17",
+    "T16"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Health Informatics and Clinical AI",
+   "area": "Clinical prediction models",
+   "direction": "Temporal validation and dataset shift",
+   "id": "informatics.predict.temporal",
+   "level": "A",
+   "source": "https://ale-health.org/#health-informatics",
+   "note": "使用医院或设备留出评估迁移，时间漂移须另分切点。",
+   "targets": [
+    "T18",
+    "T19"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Health Informatics and Clinical AI",
+   "area": "Clinical prediction models",
+   "direction": "Subgroup performance and algorithmic bias",
+   "id": "informatics.predict.fairness",
+   "level": "A",
+   "source": "https://ale-health.org/#health-informatics",
+   "note": "可用官方合成数据作固定容量的亚组分配审计。每个新情景重新计算指标。",
+   "targets": [
+    "T20",
+    "T21"
+   ],
+   "pilot": true
+  },
+  {
+   "track": "Health",
+   "field": "Health Informatics and Clinical AI",
+   "area": "Decision support and deployment",
+   "direction": "Alerting, silent trials and alert fatigue",
+   "id": "informatics.cdss.alert",
+   "level": "B",
+   "source": "https://ale-health.org/#health-informatics",
+   "note": "已有阈值和配额，尚缺静默上线阶段及警报负担的独立标签。",
+   "targets": [
+    "T18",
+    "T22"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Health Informatics and Clinical AI",
+   "area": "Decision support and deployment",
+   "direction": "Clinical language models and documentation",
+   "id": "informatics.cdss.llmclin",
+   "level": "B",
+   "source": "https://ale-health.org/#health-informatics",
+   "note": "有证据冲突和医学实体识别，缺文书级保真度和遗漏评分。",
+   "targets": [
+    "T23",
+    "T24"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Health Informatics and Clinical AI",
+   "area": "Standards and interoperability",
+   "direction": "Exchange standards and terminology mapping",
+   "id": "informatics.standards.fhir",
+   "level": "C",
+   "source": "https://ale-health.org/#health-informatics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Health Informatics and Clinical AI",
+   "area": "Standards and interoperability",
+   "direction": "Clinical ontologies and coding",
+   "id": "informatics.standards.ontology",
+   "level": "B",
+   "source": "https://ale-health.org/#health-informatics",
+   "note": "实体识别可做入口，需另加标准概念映射及金标准。",
+   "targets": [
+    "T24"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Health Informatics and Clinical AI",
+   "area": "Privacy and distributed learning",
+   "direction": "De-identification and re-identification risk",
+   "id": "informatics.privacy.deid",
+   "level": "C",
+   "source": "https://ale-health.org/#health-informatics",
+   "note": "缺经过批准的虚构记录、标注和隐私评估契约。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Health Informatics and Clinical AI",
+   "area": "Privacy and distributed learning",
+   "direction": "Federated and privacy-preserving learning",
+   "id": "informatics.privacy.federated",
+   "level": "C",
+   "source": "https://ale-health.org/#health-informatics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Assessment and Digital Phenotyping",
+   "area": "Scales and psychometrics",
+   "direction": "Item response theory and adaptive testing",
+   "id": "assess.psychometric.irt",
+   "level": "C",
+   "source": "https://ale-health.org/#clinical-assessment",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Assessment and Digital Phenotyping",
+   "area": "Scales and psychometrics",
+   "direction": "Instrument validity and cross-cultural equivalence",
+   "id": "assess.psychometric.validity",
+   "level": "B",
+   "source": "https://ale-health.org/#clinical-assessment",
+   "note": "现成量表可靠性分析可借用，需补跨文化测量不变性。",
+   "targets": [
+    "T25"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Assessment and Digital Phenotyping",
+   "area": "Wearables and passive sensing",
+   "direction": "Actigraphy, sleep and activity inference",
+   "id": "assess.wearable.actig",
+   "level": "B",
+   "source": "https://ale-health.org/#clinical-assessment",
+   "note": "有运动信号，缺睡眠或日常活动时段真值。",
+   "targets": [
+    "T03"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Assessment and Digital Phenotyping",
+   "area": "Wearables and passive sensing",
+   "direction": "Digital biomarkers and continuous monitoring",
+   "id": "assess.wearable.digbio",
+   "level": "A",
+   "source": "https://ale-health.org/#clinical-assessment",
+   "note": "有同步运动信号及跨动作留出，适合作为连续传感器重建子任务。",
+   "targets": [
+    "T03"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Assessment and Digital Phenotyping",
+   "area": "Wearables and passive sensing",
+   "direction": "Speech and keystroke-derived markers",
+   "id": "assess.wearable.speech",
+   "level": "C",
+   "source": "https://ale-health.org/#clinical-assessment",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Assessment and Digital Phenotyping",
+   "area": "Mental health assessment and intervention",
+   "direction": "Risk stratification in psychiatric care",
+   "id": "assess.mental.riskpred",
+   "level": "C",
+   "source": "https://ale-health.org/#clinical-assessment",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Assessment and Digital Phenotyping",
+   "area": "Function, rehabilitation and sports medicine",
+   "direction": "Gait, motion capture and functional testing",
+   "id": "assess.function.gait",
+   "level": "B",
+   "source": "https://ale-health.org/#clinical-assessment",
+   "note": "视频姿态和手腕惯性数据可复用，缺步态周期和功能评定参照。",
+   "targets": [
+    "T03"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Clinical Assessment and Digital Phenotyping",
+   "area": "Pain and symptom measurement",
+   "direction": "Symptom clusters and trajectory modelling",
+   "id": "assess.symptom.sympcluster",
+   "level": "C",
+   "source": "https://ale-health.org/#clinical-assessment",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Medical Imaging",
+   "area": "Acquisition and reconstruction",
+   "direction": "Accelerated MRI and compressed sensing",
+   "id": "imaging.acquire.mracq",
+   "level": "A",
+   "source": "https://ale-health.org/#medical-imaging",
+   "note": "冻结欠采样 MRI 与掩码已登记，需恢复同版参考解和评分条件。",
+   "targets": [
+    "T26"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Medical Imaging",
+   "area": "Acquisition and reconstruction",
+   "direction": "Low-dose CT and iterative reconstruction",
+   "id": "imaging.acquire.ctdose",
+   "level": "B",
+   "source": "https://ale-health.org/#medical-imaging",
+   "note": "双能 CT 分解可借用前向模型。低剂量噪声与完整重建基线需单独补齐。",
+   "targets": [
+    "T27",
+    "T28"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Medical Imaging",
+   "area": "Acquisition and reconstruction",
+   "direction": "Deep-learning reconstruction",
+   "id": "imaging.acquire.dlrecon",
+   "level": "A",
+   "source": "https://ale-health.org/#medical-imaging",
+   "note": "有神经网络重建任务，需补参考模型、评分门槛和算力验证。",
+   "targets": [
+    "T26"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Medical Imaging",
+   "area": "Segmentation and quantitative imaging",
+   "direction": "Organ and lesion segmentation",
+   "id": "imaging.quant.seg",
+   "level": "A",
+   "source": "https://ale-health.org/#medical-imaging",
+   "note": "已有海马分割和多器官分割，复用留出标签和重叠度指标，需验证训练成本。",
+   "targets": [
+    "T29",
+    "T30",
+    "T31"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Medical Imaging",
+   "area": "Segmentation and quantitative imaging",
+   "direction": "Quantitative mapping and normative modelling",
+   "id": "imaging.quant.qmri",
+   "level": "A",
+   "source": "https://ale-health.org/#medical-imaging",
+   "note": "定量磁化率与弹性图可优先测试观测扰动，原数值真值固定。第三个候选为相邻 PET 反演。",
+   "targets": [
+    "T32",
+    "T33",
+    "T34"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Medical Imaging",
+   "area": "Radiomics and prognostic modelling",
+   "direction": "Feature extraction and reproducibility",
+   "id": "imaging.radiomics.features",
+   "level": "B",
+   "source": "https://ale-health.org/#medical-imaging",
+   "note": "已有区域统计量，需增加多扫描或多读者的重复性评价。",
+   "targets": [
+    "T35"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Medical Imaging",
+   "area": "Radiomics and prognostic modelling",
+   "direction": "Imaging-based outcome prediction",
+   "id": "imaging.radiomics.imgpred",
+   "level": "B",
+   "source": "https://ale-health.org/#medical-imaging",
+   "note": "有眼底分级，预测未来结局需增加独立随访标签。",
+   "targets": [
+    "T36"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Medical Imaging",
+   "area": "Registration and multimodal fusion",
+   "direction": "Deformable registration and atlases",
+   "id": "imaging.multimodal.register",
+   "level": "B",
+   "source": "https://ale-health.org/#medical-imaging",
+   "note": "现有刚性配准与标志点误差可迁移，未覆盖非刚性或图谱配准。",
+   "targets": [
+    "T37",
+    "T38"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Medical Imaging",
+   "area": "Registration and multimodal fusion",
+   "direction": "Fusing imaging with clinical and omic data",
+   "id": "imaging.multimodal.fusion",
+   "level": "B",
+   "source": "https://ale-health.org/#medical-imaging",
+   "note": "有多组学模型但缺配对影像及跨模态对齐。",
+   "targets": [
+    "T39"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Medical Imaging",
+   "area": "Image-guided intervention",
+   "direction": "Treatment planning and dose mapping",
+   "id": "imaging.intervent.planning",
+   "level": "C",
+   "source": "https://ale-health.org/#medical-imaging",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Physiological Signals and Monitoring",
+   "area": "Cardiac electrophysiology and ECG",
+   "direction": "Arrhythmia detection and classification",
+   "id": "signals.cardiacsig.arrhythmia",
+   "level": "B",
+   "source": "https://ale-health.org/#physiological-signals",
+   "note": "有 ECG 多标签分类但需明确节律标签，不能用超诊断类替代心律失常。",
+   "targets": [
+    "T40"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Physiological Signals and Monitoring",
+   "area": "Cardiac electrophysiology and ECG",
+   "direction": "Deep learning on the ECG",
+   "id": "signals.cardiacsig.ecgdl",
+   "level": "A",
+   "source": "https://ale-health.org/#physiological-signals",
+   "note": "已有按患者分折的模型训练任务，可检测跨折泄漏与宏平均指标。",
+   "targets": [
+    "T40",
+    "T41"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Physiological Signals and Monitoring",
+   "area": "Cardiac electrophysiology and ECG",
+   "direction": "Cardiac electrophysiology simulation",
+   "id": "signals.cardiacsig.epmodel",
+   "level": "P",
+   "source": "https://ale-health.org/#physiological-signals",
+   "note": "有瘢痕折返题面，尚缺完整可执行任务包。",
+   "targets": [
+    "T42"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Physiological Signals and Monitoring",
+   "area": "EEG and neuromonitoring",
+   "direction": "Seizure detection and prediction",
+   "id": "signals.neurosig.seizure",
+   "level": "A",
+   "source": "https://ale-health.org/#physiological-signals",
+   "note": "脑电复核预算和指标已定义，需先补齐冻结数据。",
+   "targets": [
+    "T43"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Physiological Signals and Monitoring",
+   "area": "EEG and neuromonitoring",
+   "direction": "Sedation depth and encephalopathy monitoring",
+   "id": "signals.neurosig.depth",
+   "level": "B",
+   "source": "https://ale-health.org/#physiological-signals",
+   "note": "可借 EEG 信号处理流程，缺镇静深度金标准。",
+   "targets": [
+    "T44"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Physiological Signals and Monitoring",
+   "area": "Haemodynamics and circulatory modelling",
+   "direction": "Patient-specific flow simulation",
+   "id": "signals.hemo.cfdflow",
+   "level": "B",
+   "source": "https://ale-health.org/#physiological-signals",
+   "note": "有血栓流动模型，仍需个体血管几何和流场评价。",
+   "targets": [
+    "T45"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Physiological Signals and Monitoring",
+   "area": "Haemodynamics and circulatory modelling",
+   "direction": "Peripheral waveform and pressure analysis",
+   "id": "signals.hemo.periph",
+   "level": "A",
+   "source": "https://ale-health.org/#physiological-signals",
+   "note": "已有连续动脉压重建、袖带校准和流式回放，适合测量预算与误差验证。",
+   "targets": [
+    "T46"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Physiological Signals and Monitoring",
+   "area": "Respiration and ventilation",
+   "direction": "Ventilator waveform and lung mechanics",
+   "id": "signals.resp.ventil",
+   "level": "B",
+   "source": "https://ale-health.org/#physiological-signals",
+   "note": "有呼吸暂停分类，缺呼吸机波形和肺力学参数真值。",
+   "targets": [
+    "T47"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Physiological Signals and Monitoring",
+   "area": "Respiration and ventilation",
+   "direction": "Gas exchange and oxygenation modelling",
+   "id": "signals.resp.gasex",
+   "level": "C",
+   "source": "https://ale-health.org/#physiological-signals",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Physiological Signals and Monitoring",
+   "area": "Deterioration and bedside monitoring",
+   "direction": "Early warning scores and alarm design",
+   "id": "signals.deteriorate.ews",
+   "level": "A",
+   "source": "https://ale-health.org/#physiological-signals",
+   "note": "有警报阈值与提前预警的时间约束，可独立回放离线告警负担。",
+   "targets": [
+    "T18",
+    "T16"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Physiological Signals and Monitoring",
+   "area": "Deterioration and bedside monitoring",
+   "direction": "Sepsis prediction from streaming vitals",
+   "id": "signals.deteriorate.sepsis",
+   "level": "A",
+   "source": "https://ale-health.org/#physiological-signals",
+   "note": "有分院留出和告警阈值。限授权离线评测，重新执行评分及时间泄漏检查。",
+   "targets": [
+    "T18"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Physiological Signals and Monitoring",
+   "area": "Deterioration and bedside monitoring",
+   "direction": "Multimodal waveform integration",
+   "id": "signals.deteriorate.waveform",
+   "level": "A",
+   "source": "https://ale-health.org/#physiological-signals",
+   "note": "有同步波形与参考通道。可按传感器缺失组合评估重建。",
+   "targets": [
+    "T46",
+    "T47"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Pathology and Tissue Diagnosis",
+   "area": "Histopathology and digital slides",
+   "direction": "Whole-slide imaging and quality control",
+   "id": "pathology.histo.wsi",
+   "level": "B",
+   "source": "https://ale-health.org/#pathology",
+   "note": "有组织图像块和细胞核标签，缺全切片层面的质控金标准。",
+   "targets": [
+    "T48",
+    "T49"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Pathology and Tissue Diagnosis",
+   "area": "Histopathology and digital slides",
+   "direction": "Computational pathology models",
+   "id": "pathology.histo.cpath",
+   "level": "A",
+   "source": "https://ale-health.org/#pathology",
+   "note": "有病理分割、分类任务。需按切片来源隔离并独立重算评分。",
+   "targets": [
+    "T48",
+    "T50",
+    "T49"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Pathology and Tissue Diagnosis",
+   "area": "Histopathology and digital slides",
+   "direction": "Automated grading and reproducibility",
+   "id": "pathology.histo.gradeauto",
+   "level": "B",
+   "source": "https://ale-health.org/#pathology",
+   "note": "眼底有序分级可复用统计方法，病理分级需新的读者标签。",
+   "targets": [
+    "T36"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Pathology and Tissue Diagnosis",
+   "area": "Immunohistochemistry and molecular pathology",
+   "direction": "Marker panels and scoring",
+   "id": "pathology.molpath.ihc",
+   "level": "C",
+   "source": "https://ale-health.org/#pathology",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Pathology and Tissue Diagnosis",
+   "area": "Immunohistochemistry and molecular pathology",
+   "direction": "In situ hybridisation and fusion detection",
+   "id": "pathology.molpath.fishmol",
+   "level": "C",
+   "source": "https://ale-health.org/#pathology",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Pathology and Tissue Diagnosis",
+   "area": "Tumour classification and staging",
+   "direction": "Stage, margin and nodal assessment",
+   "id": "pathology.onco.staging",
+   "level": "C",
+   "source": "https://ale-health.org/#pathology",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Pathology and Tissue Diagnosis",
+   "area": "Tumour classification and staging",
+   "direction": "Molecular subtyping of tumours",
+   "id": "pathology.onco.subtype",
+   "level": "A",
+   "source": "https://ale-health.org/#pathology",
+   "note": "有乳腺癌分子亚型分类目标。按样本分组验证，不能复用固定预测。",
+   "targets": [
+    "T39"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Pathology and Tissue Diagnosis",
+   "area": "Tumour classification and staging",
+   "direction": "Tumour microenvironment and immune infiltrate",
+   "id": "pathology.onco.tme",
+   "level": "B",
+   "source": "https://ale-health.org/#pathology",
+   "note": "单细胞免疫变化可作相邻证据，缺组织微环境浸润的空间参照。",
+   "targets": [
+    "T51"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Pathology and Tissue Diagnosis",
+   "area": "Spatial omics on tissue",
+   "direction": "Spatial transcriptomics in clinical samples",
+   "id": "pathology.spatial.spatialtx",
+   "level": "P",
+   "source": "https://ale-health.org/#pathology",
+   "note": "有肝脏空间组学题面，未找到可独立执行的评分入口。",
+   "targets": [
+    "T52"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Pathology and Tissue Diagnosis",
+   "area": "Spatial omics on tissue",
+   "direction": "Multiplexed protein imaging",
+   "id": "pathology.spatial.multiplex",
+   "level": "C",
+   "source": "https://ale-health.org/#pathology",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Pathology and Tissue Diagnosis",
+   "area": "Death certification and mortality coding",
+   "direction": "Underlying cause-of-death selection and coding",
+   "id": "pathology.deathcert.ucod",
+   "level": "C",
+   "source": "https://ale-health.org/#pathology",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Laboratory Medicine and Biomarkers",
+   "area": "Clinical chemistry and haematology",
+   "direction": "Routine panels and derived indices",
+   "id": "lab.chem.routinelab",
+   "level": "B",
+   "source": "https://ale-health.org/#laboratory-medicine",
+   "note": "可借用派生指标计算审核，需补面板范围和参考结果。",
+   "targets": [
+    "T16",
+    "T53"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Laboratory Medicine and Biomarkers",
+   "area": "Clinical chemistry and haematology",
+   "direction": "Blood counts and cytometry",
+   "id": "lab.chem.hemepath",
+   "level": "C",
+   "source": "https://ale-health.org/#laboratory-medicine",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Laboratory Medicine and Biomarkers",
+   "area": "Immunoassays and autoantibodies",
+   "direction": "Serology and seroprevalence assays",
+   "id": "lab.immassay.serology",
+   "level": "C",
+   "source": "https://ale-health.org/#laboratory-medicine",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Laboratory Medicine and Biomarkers",
+   "area": "Immunoassays and autoantibodies",
+   "direction": "Autoantibody profiling",
+   "id": "lab.immassay.autoab",
+   "level": "C",
+   "source": "https://ale-health.org/#laboratory-medicine",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Laboratory Medicine and Biomarkers",
+   "area": "Infectious diagnostics",
+   "direction": "Molecular and point-of-care diagnostics",
+   "id": "lab.infectdx.molecdx",
+   "level": "C",
+   "source": "https://ale-health.org/#laboratory-medicine",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Laboratory Medicine and Biomarkers",
+   "area": "Infectious diagnostics",
+   "direction": "Antimicrobial susceptibility testing",
+   "id": "lab.infectdx.ast",
+   "level": "C",
+   "source": "https://ale-health.org/#laboratory-medicine",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Laboratory Medicine and Biomarkers",
+   "area": "Liquid biopsy and circulating markers",
+   "direction": "Circulating tumour DNA and MRD",
+   "id": "lab.liquid.ctdna",
+   "level": "C",
+   "source": "https://ale-health.org/#laboratory-medicine",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Laboratory Medicine and Biomarkers",
+   "area": "Assay quality and interpretation",
+   "direction": "Reference intervals and standardisation",
+   "id": "lab.quality.refint",
+   "level": "C",
+   "source": "https://ale-health.org/#laboratory-medicine",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Laboratory Medicine and Biomarkers",
+   "area": "Assay quality and interpretation",
+   "direction": "Analytical validation and lot variation",
+   "id": "lab.quality.analytical",
+   "level": "B",
+   "source": "https://ale-health.org/#laboratory-medicine",
+   "note": "有光度校准，不能直接替代临床实验室批间变异数据。",
+   "targets": [
+    "T54"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Infectious Disease and Host Response",
+   "area": "Pathogen genomics and typing",
+   "direction": "Sequence-based surveillance and lineage calling",
+   "id": "infect.pathgen.seqsurv",
+   "level": "R",
+   "source": "https://ale-health.org/#infectious-disease",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Infectious Disease and Host Response",
+   "area": "Pathogen genomics and typing",
+   "direction": "Resistance gene detection and prediction",
+   "id": "infect.pathgen.resistgene",
+   "level": "R",
+   "source": "https://ale-health.org/#infectious-disease",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Infectious Disease and Host Response",
+   "area": "Antimicrobial therapy and stewardship",
+   "direction": "Stewardship interventions and resistance outcomes",
+   "id": "infect.antimicro.steward",
+   "level": "C",
+   "source": "https://ale-health.org/#infectious-disease",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Infectious Disease and Host Response",
+   "area": "Vaccine immunogenicity and effectiveness",
+   "direction": "Correlates of protection",
+   "id": "infect.vaccine.correlates",
+   "level": "C",
+   "source": "https://ale-health.org/#infectious-disease",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Infectious Disease and Host Response",
+   "area": "Vaccine immunogenicity and effectiveness",
+   "direction": "Test-negative and real-world effectiveness",
+   "id": "infect.vaccine.ve",
+   "level": "B",
+   "source": "https://ale-health.org/#infectious-disease",
+   "note": "有既往研究效应汇总，缺真实世界或检测阴性设计。",
+   "targets": [
+    "T10"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Infectious Disease and Host Response",
+   "area": "Vaccine immunogenicity and effectiveness",
+   "direction": "Waning immunity and boosting schedules",
+   "id": "infect.vaccine.waning",
+   "level": "C",
+   "source": "https://ale-health.org/#infectious-disease",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Infectious Disease and Host Response",
+   "area": "HIV and chronic infection management",
+   "direction": "Antiretroviral strategy and resistance",
+   "id": "infect.chronic.art",
+   "level": "R",
+   "source": "https://ale-health.org/#infectious-disease",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Infectious Disease and Host Response",
+   "area": "Host response and severity",
+   "direction": "Host biomarkers of severity",
+   "id": "infect.hostresp.sevpred",
+   "level": "C",
+   "source": "https://ale-health.org/#infectious-disease",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Therapeutics and Pharmacology",
+   "area": "Pharmacokinetics and pharmacodynamics",
+   "direction": "Population PK and covariate modelling",
+   "id": "therapeutics.pkpd.popk",
+   "level": "B",
+   "source": "https://ale-health.org/#therapeutics",
+   "note": "现题为 PK/PD 曲线分析，缺人群随机效应和协变量基准。",
+   "targets": [
+    "T55"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Therapeutics and Pharmacology",
+   "area": "Pharmacokinetics and pharmacodynamics",
+   "direction": "Physiologically based PK modelling",
+   "id": "therapeutics.pkpd.pbpk",
+   "level": "C",
+   "source": "https://ale-health.org/#therapeutics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Therapeutics and Pharmacology",
+   "area": "Pharmacokinetics and pharmacodynamics",
+   "direction": "Exposure-response analysis",
+   "id": "therapeutics.pkpd.expresp",
+   "level": "A",
+   "source": "https://ale-health.org/#therapeutics",
+   "note": "有暴露与响应指标，限冻结数据拟合评测，需复核预测阈值。",
+   "targets": [
+    "T55"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Therapeutics and Pharmacology",
+   "area": "Dose individualisation",
+   "direction": "Therapeutic drug monitoring",
+   "id": "therapeutics.dosing.tdm",
+   "level": "C",
+   "source": "https://ale-health.org/#therapeutics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Therapeutics and Pharmacology",
+   "area": "Dose individualisation",
+   "direction": "Dosing in children, pregnancy and organ failure",
+   "id": "therapeutics.dosing.special",
+   "level": "C",
+   "source": "https://ale-health.org/#therapeutics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Therapeutics and Pharmacology",
+   "area": "Drug safety and pharmacovigilance",
+   "direction": "Signal detection in spontaneous reports",
+   "id": "therapeutics.safety.signal",
+   "level": "C",
+   "source": "https://ale-health.org/#therapeutics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Therapeutics and Pharmacology",
+   "area": "Drug safety and pharmacovigilance",
+   "direction": "Drug-drug interaction and polypharmacy",
+   "id": "therapeutics.safety.ddi",
+   "level": "C",
+   "source": "https://ale-health.org/#therapeutics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Therapeutics and Pharmacology",
+   "area": "Resistance and combination therapy",
+   "direction": "Combination design and synergy",
+   "id": "therapeutics.resist.combo",
+   "level": "A",
+   "source": "https://ale-health.org/#therapeutics",
+   "note": "原 GUI 为协同分数审计，需冻结离线计算及独立核算规则。",
+   "targets": [
+    "T56"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Health",
+   "field": "Therapeutics and Pharmacology",
+   "area": "Formulation and delivery",
+   "direction": "Route, bioavailability and adherence",
+   "id": "therapeutics.deliver.route",
+   "level": "B",
+   "source": "https://ale-health.org/#therapeutics",
+   "note": "有制剂释放和暴露数据，缺给药途径及依从性观察。",
+   "targets": [
+    "T54",
+    "T55"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Protein folding and energy landscapes",
+   "direction": "Folding funnels and kinetics",
+   "id": "molstruct.fold.landscape",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "有结构推断题，不能由静态结构推出折叠动力学。",
+   "targets": [
+    "T57"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Protein folding and energy landscapes",
+   "direction": "Intrinsically disordered proteins",
+   "id": "molstruct.fold.ivd",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Protein folding and energy landscapes",
+   "direction": "Misfolding and aggregation",
+   "id": "molstruct.fold.misfold",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Experimental structure determination",
+   "direction": "Cryo-electron microscopy and tomography",
+   "id": "molstruct.solve.cryoem",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Experimental structure determination",
+   "direction": "Crystallography and serial femtosecond methods",
+   "id": "molstruct.solve.xtal",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Experimental structure determination",
+   "direction": "Solution and solid-state NMR",
+   "id": "molstruct.solve.nmr",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Molecular dynamics and free energy",
+   "direction": "Force fields and polarizable models",
+   "id": "molstruct.md.ff",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "静态物理模型比较只能借评测方式，缺分子生物物理目标。",
+   "targets": [
+    "T58"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Molecular dynamics and free energy",
+   "direction": "Enhanced sampling and rare events",
+   "id": "molstruct.md.enhanced",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "有带权轨迹和自由能估计审计，需换成目标分子体系的公开基准。",
+   "targets": [
+    "T59",
+    "T60"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Molecular dynamics and free energy",
+   "direction": "Machine-learned interatomic potentials",
+   "id": "molstruct.md.mlff",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "可借用分子能量迁移任务，需增加原子力误差与生物体系验证。",
+   "targets": [
+    "T61",
+    "T62"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Protein engineering and de novo design",
+   "direction": "De novo backbone and sequence design",
+   "id": "molstruct.design.denovo",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Protein engineering and de novo design",
+   "direction": "Binder and interface design",
+   "id": "molstruct.design.binder",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Protein engineering and de novo design",
+   "direction": "Deep-learning structure prediction",
+   "id": "molstruct.design.predict",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "已有静态结构计算与盲评目标。仅评估已有结构预测结果。",
+   "targets": [
+    "T57"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Nucleic acid structure and dynamics",
+   "direction": "RNA secondary and tertiary structure",
+   "id": "molstruct.nucleic.rnafold",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular Biophysics and Structure",
+   "area": "Nucleic acid structure and dynamics",
+   "direction": "Chromatin fibre and nucleosome structure",
+   "id": "molstruct.nucleic.chromstruct",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#molstruct",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Genome assembly and variant discovery",
+   "direction": "Long-read assembly and pangenomes",
+   "id": "genomics.assembly.longread",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Genome assembly and variant discovery",
+   "direction": "Structural variant and repeat calling",
+   "id": "genomics.assembly.svcall",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Genome assembly and variant discovery",
+   "direction": "Population-scale genome resources",
+   "id": "genomics.assembly.popgenome",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Epigenome and chromatin state",
+   "direction": "DNA methylation and imprinting",
+   "id": "genomics.epigenome.methyl",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Epigenome and chromatin state",
+   "direction": "Chromatin accessibility and ATAC",
+   "id": "genomics.epigenome.access",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "有公开调控区域检索，专门的可及性预测配置尚未完整。",
+   "targets": [
+    "T63",
+    "T64"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Epigenome and chromatin state",
+   "direction": "3D genome organisation and loops",
+   "id": "genomics.epigenome.3d",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Transcriptome and splicing",
+   "direction": "Single-cell and spatial transcriptomics",
+   "id": "genomics.transcriptome.scrna",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "有单细胞聚类和命运映射，需用固定参考标签重算，并区分空间信息。",
+   "targets": [
+    "T65",
+    "T66"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Transcriptome and splicing",
+   "direction": "Alternative splicing and isoforms",
+   "id": "genomics.transcriptome.splice",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "使用存档读数核对结果一致性。同题的多个变体归入一个方向。",
+   "targets": [
+    "T67"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Transcriptome and splicing",
+   "direction": "RNA modification and stability",
+   "id": "genomics.transcriptome.rnamod",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Proteome and post-translational state",
+   "direction": "Mass-spectrometry proteomics",
+   "id": "genomics.proteome.msprot",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "有质谱定位与独立评分。使用冻结谱图测试评分稳定性。",
+   "targets": [
+    "T68"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Proteome and post-translational state",
+   "direction": "Post-translational modification mapping",
+   "id": "genomics.proteome.ptm",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "已有磷酸化定位及占有率估计，可按研究来源隔离评测。",
+   "targets": [
+    "T68",
+    "T69",
+    "T70"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Proteome and post-translational state",
+   "direction": "Interactome and proximity labelling",
+   "id": "genomics.proteome.interactome",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Metabolome and multi-omic integration",
+   "direction": "Metabolomics and flux analysis",
+   "id": "genomics.multiomics.metab",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Genomes and Omics",
+   "area": "Metabolome and multi-omic integration",
+   "direction": "Cross-omic integration and factor models",
+   "id": "genomics.multiomics.integrate",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#genomics",
+   "note": "多视图分类与蛋白组整合已有入口，需重新执行训练或数值对照。",
+   "targets": [
+    "T39",
+    "T71"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Bioengineering and Synthetic Biology",
+   "area": "Genome editing tools",
+   "direction": "Nuclease engineering and specificity",
+   "id": "bioeng.edit.nuclease",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#bioeng",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Bioengineering and Synthetic Biology",
+   "area": "Genome editing tools",
+   "direction": "Base and prime editing",
+   "id": "bioeng.edit.baseprime",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#bioeng",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Bioengineering and Synthetic Biology",
+   "area": "Genome editing tools",
+   "direction": "Editor delivery and in vivo editing",
+   "id": "bioeng.edit.delivery",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#bioeng",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Bioengineering and Synthetic Biology",
+   "area": "Synthetic circuits and chassis",
+   "direction": "Genetic logic and feedback controllers",
+   "id": "bioeng.circuit.logic",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#bioeng",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Bioengineering and Synthetic Biology",
+   "area": "Synthetic circuits and chassis",
+   "direction": "Cell-free expression systems",
+   "id": "bioeng.circuit.cellfree",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#bioeng",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Bioengineering and Synthetic Biology",
+   "area": "Biomaterials and delivery",
+   "direction": "Lipid nanoparticles and vectors",
+   "id": "bioeng.material.lnp",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#bioeng",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Bioengineering and Synthetic Biology",
+   "area": "Biomaterials and delivery",
+   "direction": "Scaffolds and tissue engineering",
+   "id": "bioeng.material.scaffold",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#bioeng",
+   "note": "有多孔支架压降和物理模拟，需验证仿真器授权及离线评分。",
+   "targets": [
+    "T72",
+    "T73"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Bioengineering and Synthetic Biology",
+   "area": "Biosensors and imaging probes",
+   "direction": "Engineered fluorescent reporters",
+   "id": "bioeng.sensor.fluor",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#bioeng",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Bioengineering and Synthetic Biology",
+   "area": "Biosensors and imaging probes",
+   "direction": "Optogenetic and chemogenetic actuators",
+   "id": "bioeng.sensor.optogen",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#bioeng",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Bioengineering and Synthetic Biology",
+   "area": "Directed evolution and screens",
+   "direction": "Continuous and directed evolution",
+   "id": "bioeng.evolve.direvo",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#bioeng",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Bioengineering and Synthetic Biology",
+   "area": "Directed evolution and screens",
+   "direction": "Pooled CRISPR and MPRA screens",
+   "id": "bioeng.evolve.crisprscreen",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#bioeng",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Microbiology and Virology",
+   "area": "Bacterial physiology and metabolism",
+   "direction": "Growth laws and resource allocation",
+   "id": "micro.physio.growthlaw",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#micro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Microbiology and Virology",
+   "area": "Bacterial physiology and metabolism",
+   "direction": "Stress response and persistence",
+   "id": "micro.physio.stress",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#micro",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Microbiology and Virology",
+   "area": "Resistance, phages and warfare",
+   "direction": "Antimicrobial resistance evolution",
+   "id": "micro.amr.resist",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#micro",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Microbiology and Virology",
+   "area": "Resistance, phages and warfare",
+   "direction": "Phage biology and defence systems",
+   "id": "micro.amr.phage",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#micro",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Microbiology and Virology",
+   "area": "Resistance, phages and warfare",
+   "direction": "Secretion systems and interbacterial conflict",
+   "id": "micro.amr.secretion",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#micro",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Microbiology and Virology",
+   "area": "Virus replication and host interaction",
+   "direction": "Entry, receptors and tropism",
+   "id": "micro.virus.entry",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#micro",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Microbiology and Virology",
+   "area": "Virus replication and host interaction",
+   "direction": "Viral evolution and escape",
+   "id": "micro.virus.vevol",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#micro",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Microbiology and Virology",
+   "area": "Virus replication and host interaction",
+   "direction": "Viral antagonism of innate immunity",
+   "id": "micro.virus.innate",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#micro",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Microbiology and Virology",
+   "area": "Microbiomes and communities",
+   "direction": "Community composition and metagenomics",
+   "id": "micro.microbiome.composition",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#micro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Microbiology and Virology",
+   "area": "Microbiomes and communities",
+   "direction": "Host-microbiome interaction",
+   "id": "micro.microbiome.hostmb",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#micro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Microbiology and Virology",
+   "area": "Microbiomes and communities",
+   "direction": "Community assembly and cross-feeding",
+   "id": "micro.microbiome.ecology",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#micro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Microbiology and Virology",
+   "area": "Microbial genetics and tools",
+   "direction": "Transposon and fitness screens",
+   "id": "micro.microgen.tnseq",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#micro",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Gene expression control",
+   "direction": "Transcription factors and enhancers",
+   "id": "cellmol.express.tf",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "已有存档调控元件检索，未证明转录因子因果作用。",
+   "targets": [
+    "T63"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Gene expression control",
+   "direction": "Stochastic expression and bursting",
+   "id": "cellmol.express.noise",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Gene expression control",
+   "direction": "Translational control and ribosome profiling",
+   "id": "cellmol.express.translate",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Trafficking and organelles",
+   "direction": "Secretory and endolysosomal pathways",
+   "id": "cellmol.traffic.secretory",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "有受体内吞与回收的 GUI 模型，需加细胞器通路的可核验输出。",
+   "targets": [
+    "T74"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Trafficking and organelles",
+   "direction": "Organelle contact sites",
+   "id": "cellmol.traffic.contact",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Trafficking and organelles",
+   "direction": "Biomolecular condensates",
+   "id": "cellmol.traffic.condensate",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Cytoskeleton and cell mechanics",
+   "direction": "Motors and filament dynamics",
+   "id": "cellmol.cyto.motor",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Cytoskeleton and cell mechanics",
+   "direction": "Adhesion and mechanotransduction",
+   "id": "cellmol.cyto.adhesion",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "血小板黏附计算可迁移，不能代表通用机械转导。",
+   "targets": [
+    "T45"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Cytoskeleton and cell mechanics",
+   "direction": "Cell migration and polarity",
+   "id": "cellmol.cyto.migrate",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "有划痕图像的迁移及闭合曲线预测，保留原观测用于离线评分。",
+   "targets": [
+    "T75"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Cell cycle, death and quality control",
+   "direction": "Checkpoints and mitotic control",
+   "id": "cellmol.cycle.checkpoint",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Cell cycle, death and quality control",
+   "direction": "Apoptosis and regulated cell death",
+   "id": "cellmol.cycle.apopt",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Cell cycle, death and quality control",
+   "direction": "Proteostasis and autophagy",
+   "id": "cellmol.cycle.proteostasis",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Signal transduction",
+   "direction": "Kinase cascades and phosphoproteomics",
+   "id": "cellmol.signal.kinase",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "有磷酸化占有率，但缺时间排序与级联鉴别。",
+   "targets": [
+    "T69",
+    "T70"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Signal transduction",
+   "direction": "GPCR and second-messenger signalling",
+   "id": "cellmol.signal.gpcr",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Molecular and Cell Biology",
+   "area": "Signal transduction",
+   "direction": "Signalling dynamics and single-cell response",
+   "id": "cellmol.signal.dynamics",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#cellmol",
+   "note": "有信号反馈瞬态分析，仍需单细胞级动态观测。",
+   "targets": [
+    "T76"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Immunology",
+   "area": "Innate immunity and inflammation",
+   "direction": "Pattern recognition and interferon",
+   "id": "immuno.innate.pattern",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#immuno",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Immunology",
+   "area": "Innate immunity and inflammation",
+   "direction": "Inflammasomes and pyroptosis",
+   "id": "immuno.innate.inflammasome",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#immuno",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Immunology",
+   "area": "Innate immunity and inflammation",
+   "direction": "Myeloid cell states and trained immunity",
+   "id": "immuno.innate.myeloid",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#immuno",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Immunology",
+   "area": "Lymphocyte development and repertoire",
+   "direction": "V(D)J recombination and repertoire sequencing",
+   "id": "immuno.adaptive.vdj",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#immuno",
+   "note": "可复用存档免疫库统计汇总，缺独立重排分析标签。",
+   "targets": [
+    "T51"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Immunology",
+   "area": "Lymphocyte development and repertoire",
+   "direction": "T-cell differentiation and exhaustion",
+   "id": "immuno.adaptive.tcell",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#immuno",
+   "note": "有临床克隆动态摘要，未直接评估耗竭状态。",
+   "targets": [
+    "T51"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Immunology",
+   "area": "Lymphocyte development and repertoire",
+   "direction": "Germinal centres and affinity maturation",
+   "id": "immuno.adaptive.gc",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#immuno",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Immunology",
+   "area": "Antigen recognition and structural immunology",
+   "direction": "MHC presentation and epitope prediction",
+   "id": "immuno.recog.mhc",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#immuno",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Immunology",
+   "area": "Antigen recognition and structural immunology",
+   "direction": "Antibody structure and broad neutralisation",
+   "id": "immuno.recog.abstruct",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#immuno",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Immunology",
+   "area": "Mucosal and tissue immunity",
+   "direction": "Tissue-resident memory",
+   "id": "immuno.tissueimm.resident",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#immuno",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Immunology",
+   "area": "Mechanisms of immunotherapy",
+   "direction": "Checkpoint blockade response and resistance",
+   "id": "immuno.immther.checkpointib",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#immuno",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Immunology",
+   "area": "Mechanisms of immunotherapy",
+   "direction": "Engineered T cells and CAR design",
+   "id": "immuno.immther.cart",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#immuno",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Synaptic transmission and plasticity",
+   "direction": "Long-term potentiation and depression",
+   "id": "neurocell.synapse.ltp",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Synaptic transmission and plasticity",
+   "direction": "Release machinery and short-term dynamics",
+   "id": "neurocell.synapse.release",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Synaptic transmission and plasticity",
+   "direction": "Homeostatic and structural plasticity",
+   "id": "neurocell.synapse.homeo",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Neuronal cell types and atlases",
+   "direction": "Transcriptomic cell-type taxonomies",
+   "id": "neurocell.celltype.taxonomy",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "现题为非神经细胞聚类，需新的脑区细胞分类参照。",
+   "targets": [
+    "T65"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Neuronal cell types and atlases",
+   "direction": "Dense EM reconstruction",
+   "id": "neurocell.celltype.connectomics",
+   "level": "P",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "仅有神经回路重建提案，需补数据及图结构评分。",
+   "targets": [
+    "T77"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Circuit recording and manipulation",
+   "direction": "Large-scale extracellular recording",
+   "id": "neurocell.circuit.extracell",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Circuit recording and manipulation",
+   "direction": "Two-photon and voltage imaging",
+   "id": "neurocell.circuit.imaging",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "现题为双视角荧光体重建，缺神经活动成像时序。",
+   "targets": [
+    "T78"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Neural development and wiring",
+   "direction": "Axon guidance and circuit refinement",
+   "id": "neurocell.neurodev.guidance",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Glia and neuroimmune interaction",
+   "direction": "Microglial surveillance and pruning",
+   "id": "neurocell.glia.microglia",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Glia and neuroimmune interaction",
+   "direction": "Astrocyte signalling and metabolic support",
+   "id": "neurocell.glia.astro",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Sensory coding",
+   "direction": "Visual representation and hierarchy",
+   "id": "neurosys.sensory.vision",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "已有视觉区响应筛选任务。目前冻结构建和校准材料不全。",
+   "targets": [
+    "T79"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Sensory coding",
+   "direction": "Auditory and somatosensory coding",
+   "id": "neurosys.sensory.audsom",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "听觉频谱、脑电编码及验证已有候选。试点覆盖分帧时延，不覆盖神经编码全流程。",
+   "targets": [
+    "T80",
+    "T81",
+    "T82"
+   ],
+   "pilot": true
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Sensory coding",
+   "direction": "Efficient and predictive coding",
+   "id": "neurosys.sensory.efficient",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Motor control and action",
+   "direction": "Population dynamics of motor cortex",
+   "id": "neurosys.motor.popdyn",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Motor control and action",
+   "direction": "Brain-machine interfaces",
+   "id": "neurosys.motor.bmi",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Learning, memory and decision",
+   "direction": "Hippocampal codes and replay",
+   "id": "neurosys.cognition.hippo",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Learning, memory and decision",
+   "direction": "Reinforcement learning and dopamine",
+   "id": "neurosys.cognition.rl",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Learning, memory and decision",
+   "direction": "Evidence accumulation and choice",
+   "id": "neurosys.cognition.decide",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Whole-brain imaging and connectivity",
+   "direction": "Functional imaging and network states",
+   "id": "neurosys.whole.fmri",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "有扫描仪迁移与功能成像任务，目前保留队列或校准包不全。",
+   "targets": [
+    "T19",
+    "T79"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Whole-brain imaging and connectivity",
+   "direction": "Whole-brain cellular imaging in small animals",
+   "id": "neurosys.whole.wholeanimal",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Computational models of brain function",
+   "direction": "Recurrent network models of cortex",
+   "id": "neurosys.compneuro.rnn",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Computational models of brain function",
+   "direction": "Normative and Bayesian models of behaviour",
+   "id": "neurosys.compneuro.normative",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Neuroscience",
+   "area": "Computational models of brain function",
+   "direction": "Neural data analysis and latent dynamics",
+   "id": "neurosys.compneuro.nads",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#neuro",
+   "note": "有连续 EEG 的嵌套验证与信号恢复。需按受试者及时间隔离。",
+   "targets": [
+    "T81",
+    "T44"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Development and Tissue Biology",
+   "area": "Morphogenesis and patterning",
+   "direction": "Morphogen gradients and precision",
+   "id": "dev.morph.gradient",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#dev",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Development and Tissue Biology",
+   "area": "Morphogenesis and patterning",
+   "direction": "Tissue mechanics and vertex models",
+   "id": "dev.morph.mechano",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#dev",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Development and Tissue Biology",
+   "area": "Morphogenesis and patterning",
+   "direction": "Collective cell migration and jamming",
+   "id": "dev.morph.collective",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#dev",
+   "note": "闭合曲线可作相邻观测，未评价细胞群体拥塞。",
+   "targets": [
+    "T75"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Development and Tissue Biology",
+   "area": "Stem cells and fate decisions",
+   "direction": "Lineage tracing and fate maps",
+   "id": "dev.fate.lineage",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#dev",
+   "note": "有单细胞命运映射任务，需复核谱系依据和留出评价。",
+   "targets": [
+    "T66"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Development and Tissue Biology",
+   "area": "Stem cells and fate decisions",
+   "direction": "Reprogramming and pluripotency",
+   "id": "dev.fate.repro",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#dev",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Development and Tissue Biology",
+   "area": "Stem cells and fate decisions",
+   "direction": "Niche signalling and asymmetric division",
+   "id": "dev.fate.nichecell",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#dev",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Development and Tissue Biology",
+   "area": "Organoids and in vitro development",
+   "direction": "Gastruloids and synthetic embryology",
+   "id": "dev.organoid.gastruloid",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#dev",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Development and Tissue Biology",
+   "area": "Organoids and in vitro development",
+   "direction": "Organoid models of organ function",
+   "id": "dev.organoid.orgmodel",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#dev",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Development and Tissue Biology",
+   "area": "Regeneration and repair",
+   "direction": "Wound healing and fibrosis",
+   "id": "dev.regen.woundrep",
+   "level": "A",
+   "source": "https://ale-biology.org/taxonomy/index.html#dev",
+   "note": "现有上皮伤口闭合预测，仅覆盖修复子问题。",
+   "targets": [
+    "T75"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Development and Tissue Biology",
+   "area": "Evolution of development",
+   "direction": "Cis-regulatory evolution",
+   "id": "dev.evodevo.cisreg",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#dev",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Development and Tissue Biology",
+   "area": "Evolution of development",
+   "direction": "Comparative embryology across species",
+   "id": "dev.evodevo.comparedev",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#dev",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Plant Biology",
+   "area": "Photosynthesis and carbon metabolism",
+   "direction": "Light reactions and photoprotection",
+   "id": "plant.photo.lightrx",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#plant",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Plant Biology",
+   "area": "Photosynthesis and carbon metabolism",
+   "direction": "Carbon fixation and Rubisco engineering",
+   "id": "plant.photo.carbonfix",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#plant",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Plant Biology",
+   "area": "Plant development and hormones",
+   "direction": "Meristem identity and organ initiation",
+   "id": "plant.plantdev.meristem",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#plant",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Plant Biology",
+   "area": "Plant development and hormones",
+   "direction": "Auxin transport and signalling",
+   "id": "plant.plantdev.auxin",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#plant",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Plant Biology",
+   "area": "Plant development and hormones",
+   "direction": "Flowering time and photoperiod",
+   "id": "plant.plantdev.flower",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#plant",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Plant Biology",
+   "area": "Plant immunity and stress",
+   "direction": "Effector-triggered immunity and NLRs",
+   "id": "plant.plantimm.eti",
+   "level": "R",
+   "source": "https://ale-biology.org/taxonomy/index.html#plant",
+   "note": "保留官网分类，本轮未评估对应任务。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Plant Biology",
+   "area": "Plant immunity and stress",
+   "direction": "Drought, heat and salinity response",
+   "id": "plant.plantimm.abiotic",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#plant",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Plant Biology",
+   "area": "Crop genetics and improvement",
+   "direction": "GWAS and genomic selection",
+   "id": "plant.crop.gwas",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#plant",
+   "note": "缺植物群体、基因型与跨环境表型评价。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Plant Biology",
+   "area": "Roots, rhizosphere and symbiosis",
+   "direction": "Root architecture and nutrient uptake",
+   "id": "plant.root.rootarch",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#plant",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Plant Biology",
+   "area": "Roots, rhizosphere and symbiosis",
+   "direction": "Nitrogen fixation and mycorrhizal symbiosis",
+   "id": "plant.root.symbiont",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#plant",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Evolution and Ecology",
+   "area": "Population genetics and selection",
+   "direction": "Selection scans and adaptive sweeps",
+   "id": "evoeco.popgen.sweep",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Evolution and Ecology",
+   "area": "Population genetics and selection",
+   "direction": "Quantitative genetics and polygenic adaptation",
+   "id": "evoeco.popgen.quantgen",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Evolution and Ecology",
+   "area": "Population genetics and selection",
+   "direction": "Ancient DNA and demographic history",
+   "id": "evoeco.popgen.ancient",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Evolution and Ecology",
+   "area": "Phylogenomics and comparative genomics",
+   "direction": "Large-scale tree reconstruction",
+   "id": "evoeco.phylocomp.treeoflife",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Evolution and Ecology",
+   "area": "Phylogenomics and comparative genomics",
+   "direction": "Genome duplication and rearrangement",
+   "id": "evoeco.phylocomp.genomeevo",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Evolution and Ecology",
+   "area": "Species interaction and community ecology",
+   "direction": "Food webs and trophic dynamics",
+   "id": "evoeco.community.foodweb",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Evolution and Ecology",
+   "area": "Species interaction and community ecology",
+   "direction": "Coexistence theory and niche structure",
+   "id": "evoeco.community.coexist",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Evolution and Ecology",
+   "area": "Species interaction and community ecology",
+   "direction": "Global change and range shifts",
+   "id": "evoeco.community.global",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
+   "note": "气候时间序列仅能借用验证方法，缺物种分布与范围迁移标签。",
+   "targets": [
+    "T83"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Evolution and Ecology",
+   "area": "Behaviour and cognitive ecology",
+   "direction": "Social behaviour and collective movement",
+   "id": "evoeco.behav.social",
+   "level": "B",
+   "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
+   "note": "有动物个体再识别，缺群体互动和轨迹真值。",
+   "targets": [
+    "T84"
+   ],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Evolution and Ecology",
+   "area": "Behaviour and cognitive ecology",
+   "direction": "Animal learning and cognition",
+   "id": "evoeco.behav.learncog",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Evolution and Ecology",
+   "area": "Palaeobiology and deep time",
+   "direction": "Fossil morphology and phylogeny",
+   "id": "evoeco.paleo.fossil",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  },
+  {
+   "track": "Biology",
+   "field": "Evolution and Ecology",
+   "area": "Palaeobiology and deep time",
+   "direction": "Mass extinction and recovery dynamics",
+   "id": "evoeco.paleo.massext",
+   "level": "C",
+   "source": "https://ale-biology.org/taxonomy/index.html#evoeco",
+   "note": "还需找到同目标题源，明确参考结果和评分标准。",
+   "targets": [],
+   "pilot": false
+  }
+ ],
+ "titles": {
+  "T01": "模拟医保系统的成本与健康收益",
+  "T02": "大气臭氧三维层析反演",
+  "T03": "从视频姿态重建腕表惯性信号",
+  "T04": "卒中试验的分阶段追访与统计推断",
+  "T05": "UK Biobank 队列假设研究",
+  "T06": "IHDP 个体处理效应估计",
+  "T07": "吸烟队列匹配与协变量平衡",
+  "T08": "孟德尔随机化与敏感性分析",
+  "T09": "周度死亡人数的概率预测",
+  "T10": "疫苗有效性荟萃分析",
+  "T11": "临床风险模型的荟萃分析",
+  "T12": "多来源登记表汇总与展示",
+  "T13": "成组序贯试验模拟",
+  "T14": "术中监测的可用性偏差",
+  "T15": "术后肾损伤的随访偏差",
+  "T16": "术后肾损伤风险预测",
+  "T17": "竞争风险与生存分析",
+  "T18": "跨医院的脓毒症预警评估",
+  "T19": "跨扫描仪的功能成像迁移",
+  "T20": "固定名额下的亚组分配审计",
+  "T21": "胸片模型的分组漏诊差异",
+  "T22": "儿童心音筛查与转诊配额",
+  "T23": "临床证据冲突与呈现顺序",
+  "T24": "生物医学文本实体识别",
+  "T25": "量表信度分析",
+  "T26": "欠采样 MRI 的神经网络重建",
+  "T27": "双能 CT 材料分解",
+  "T28": "稀疏 CT 图像重建",
+  "T29": "海马磁共振图像分割",
+  "T30": "腹部 CT 多器官分割",
+  "T31": "三维影像阈值分割",
+  "T32": "脑部定量磁化率反演",
+  "T33": "磁共振弹性图重建",
+  "T34": "脑 PET 部分容积校正",
+  "T35": "影像区域统计量提取",
+  "T36": "眼底病变有序分级",
+  "T37": "三维影像刚性配准",
+  "T38": "标志点配准与误差测量",
+  "T39": "多组学融合与肿瘤亚型分类",
+  "T40": "十二导联心电图多标签分类",
+  "T41": "心电图时序表征",
+  "T42": "心肌瘢痕与折返模拟",
+  "T43": "新生儿脑电限额复核",
+  "T44": "从脑电中恢复心搏信号",
+  "T45": "血小板黏附与血栓生长",
+  "T46": "袖带校准与动脉压波形重建",
+  "T47": "呼吸暂停亚型分类",
+  "T48": "病理细胞核分割与分类",
+  "T49": "组织切片细胞核实例分割",
+  "T50": "病理图像零样本分类",
+  "T51": "纵向临床队列的免疫细胞统计",
+  "T52": "肝脏空间组学与组织分区",
+  "T53": "临床计算器复算审核",
+  "T54": "光度校准与释放曲线拟合",
+  "T55": "药物暴露与响应曲线的离线分析",
+  "T56": "药物协同分数审计",
+  "T57": "蛋白质三维结构推断",
+  "T58": "水模型校准审核",
+  "T59": "加权轨迹与采样相关性",
+  "T60": "自由能估计与采样效率",
+  "T61": "分子几何与能量模型迁移",
+  "T62": "构象相对能量迁移评估",
+  "T63": "调控区域的公开记录检索",
+  "T64": "染色质可及性预测",
+  "T65": "单细胞转录组聚类",
+  "T66": "单细胞命运映射",
+  "T67": "细胞特异性剪接的存档读数核验",
+  "T68": "质谱磷酸化位点定位",
+  "T69": "乳腺癌蛋白组测量分析",
+  "T70": "肺腺癌蛋白组测量分析",
+  "T71": "胶质母细胞瘤蛋白组测量分析",
+  "T72": "多孔支架流动压降",
+  "T73": "多孔支架的物理仿真",
+  "T74": "受体运输的动态观测",
+  "T75": "上皮迁移与伤口闭合预测",
+  "T76": "受体信号的早期瞬态",
+  "T77": "神经回路重建",
+  "T78": "双视角荧光显微图像融合",
+  "T79": "视觉区域响应筛选",
+  "T80": "听觉频谱的时间对齐",
+  "T81": "连续脑电的嵌套验证",
+  "T82": "自然语音脑电编码",
+  "T83": "全球海洋热量变化",
+  "T84": "动物个体再识别"
+ }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="ALE Health 与 Biology 研究方向清单。按领域筛选候选题，勾选方向，分享本轮合成计划。">
+<meta name="theme-color" content="#133c36">
+<title>ALE · 数据合成选题清单</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top"><div class="mark"><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="15" cy="15" r="12"/><ellipse rx="5.5" ry="12" cx="15" cy="15" transform="rotate(36 15 15)"/><path d="M3 15h24"/></svg><b>ALE</b><i></i>研究协作清单</div><nav><a href="https://ale-health.org/#global-health" target="_blank" rel="noopener">Health 官网 ↗</a><a href="https://ale-biology.org/taxonomy/index.html" target="_blank" rel="noopener">Biology 官网 ↗</a></nav></div></header>
+<main class="wrap">
+<section class="intro">
+<div><div class="kicker">HEALTH &nbsp; / &nbsp; BIOLOGY　 ·　2026.12.16</div>
+<h1>数据合成选题清单</h1>
+<p>从 247 个研究方向中选出本轮要做的题。40 个方向有直接候选，<br class="wide">按首选题去重后共 31 题。候选题仍需验证数据和评分方式。</p>
+</div>
+<div class="comparison"><div class="label"><b>直接候选占比</b><small>方向数 / 总数</small></div>
+<button data-track="Health"><b>Health</b><span class="bar"><i style="width:22.807%"></i></span><strong>26 <small>/ 114</small></strong></button>
+<button data-track="Biology"><b>Biology</b><span class="bar"><i style="width:10.526%"></i></span><strong>14 <small>/ 133</small></strong></button>
+</div></section>
+<section class="tools" aria-label="筛选与分享">
+<div class="action"><div id="tabs"></div><div class="buttons"><button id="export">导出 CSV ↓</button><button class="solid" id="share"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 7l3-3a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-7 0M14 17l-3 3a5 5 0 0 1-7-7l4-4a5 5 0 0 1 7 0"/></svg>复制分享链接</button></div></div>
+<div class="filters"><input id="q" type="search" placeholder="搜索方向、题名、编号或关键词" aria-label="搜索"><select id="track" aria-label="赛道"><option value="">全部赛道</option><option>Health</option><option>Biology</option></select><select id="field" aria-label="领域"></select><button id="global">全球健康 · 9</button><button id="pilot">简化试点 · 3</button><button id="reset" class="plain">重置筛选</button></div>
+<div class="summary"><div><span id="count" aria-live="polite">正在读取清单…</span><span class="wide">　·　</span><button id="choose" class="plain">已选 0</button><button id="remove" class="plain" hidden>清空勾选</button></div>
+<details><summary>如何协作与判断匹配？</summary><div class="tip">勾选方向，点「已选」查看清单，再复制链接。链接保存当时的筛选和勾选，之后的修改不会自动同步。导出 CSV 只包含当前显示的方向，并留有负责人、优先级和备注栏。<br><br>直接候选与研究目标或独立子目标相符。相邻方法只能复用部分方法或数据结构。题面登记尚缺完整环境。未匹配限本轮范围。仅列目录的方向未做环境评估。试点只验证了简化任务。<br><br>分类参考两站公开草案。此页为独立协作记录，题号由本清单分配。一个候选题可对应多个方向。</div></details></div>
+<div id="fallback" hidden><label>请复制以下链接 <input id="url" readonly></label></div>
+</section>
+<table><thead><tr><th><input id="all" type="checkbox" aria-label="勾选全部显示的方向"></th><th>研究方向</th><th>匹配情况</th><th>候选题 · 首项优先</th><th>判断依据与待补内容</th></tr></thead><tbody id="list"></tbody></table>
+<div id="empty" hidden>没有符合条件的方向。<button class="plain" id="restore">重置筛选</button></div>
+<footer>按官网分类顺序排列　 ·　21 个领域　 /　110 个子领域　 /　247 个研究方向　 <a href="#top" id="back">回到顶部 ↑</a></footer>
+<noscript>请启用 JavaScript 查看清单。</noscript>
+</main><div id="notice" role="status" hidden></div>
+</body></html>
