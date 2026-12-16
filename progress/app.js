@@ -9,7 +9,7 @@
     S3_DIVERSITY_REVIEW: "S3 多样性审核",
     S4_TASK_ARCHITECT: "S4 环境构建",
     S5_PREFLIGHT: "S5 基础预检",
-    S6_DIFFICULTY_PROBE: "S6 Codex 难度探针",
+    S6_DIFFICULTY_PROBE: "S6 三模型难度探针",
     S7_TECHNICAL_VALIDATION: "S7 内部技术验收",
     S8_SCIENTIFIC_REVIEW: "S8 科学对抗审核",
     S9_ALLOCATION: "S9 题库配池",
@@ -38,15 +38,16 @@
   };
   const SAFETY_LABELS = {
     safe: "可生产",
+    approved_scoped: "条件准入 Safe",
     skipped_safety: "生物安全跳过",
-    needs_review: "待复核",
+    needs_review: "待复核暂缓",
   };
 
   const state = {
     data: null,
     panel: "discipline",
     level: "fields",
-    filters: { q: "", track: "", field: "", area: "", route: "", safety: "", cov: "" },
+    filters: { q: "", track: "", field: "", area: "", route: "", safety: "", cov: "", batch: "" },
     polling: true,
     pollSeconds: 30,
     countdown: 30,
@@ -93,6 +94,13 @@
     el.hidden = false;
     clearTimeout(el._t);
     el._t = setTimeout(() => { el.hidden = true; }, 2600);
+  }
+
+  function safetyBadgeKey(r) {
+    if (r.safety_status === "safe" && r.review_decision === "approve_scoped") {
+      return "approved_scoped";
+    }
+    return r.safety_status;
   }
 
   async function fetchSnapshot(manual = false) {
@@ -143,17 +151,30 @@
     const d = state.data;
     const s = d.summary;
     const m = d.meta;
+    const staleLeased = Number(s.stale_leased_jobs || 0);
     const live = s.active_workers > 0 || s.running_jobs > 0;
-    $("#live-dot").className = `dot ${live ? "live" : "idle"}`;
+    $("#live-dot").className = `dot ${live ? "live" : (staleLeased > 0 ? "idle" : "idle")}`;
     $("#live-label").textContent = live
       ? "实时合成运行中"
-      : (m.data_mode === "live_db" ? "数据库已接入（当前空闲）" : "基线排产就绪（等待批次启动）");
-    $("#batch-meta").textContent = `批次：${m.batch?.batch_id || "—"} (${m.batch?.status || "—"})`;
+      : (staleLeased > 0
+          ? "Worker 待恢复（存在待回收租约）"
+          : (m.data_mode === "live_db" ? "数据库已接入（当前待命）" : "基线排产就绪（等待批次启动）"));
+
+    const batchCount = Number(m.batches_count || 0);
+    const latestBatch = m.batch?.batch_id || "—";
+    $("#batch-meta").textContent = batchCount > 1
+      ? `累计 ${batchCount} 批次 · 最新：${latestBatch}`
+      : `批次：${latestBatch} (${m.batch?.status || "—"})`;
     $("#updated-at").textContent = `快照：${fmtTime(m.generated_at)}`;
-    $("#worker-badge").textContent = `活跃 Worker：${s.active_workers}${s.stale_workers ? ` / 失联 ${s.stale_workers}` : ""}`;
-    $("#worker-badge").className = `pill ${s.active_workers > 0 ? "ok" : "muted"}`;
-    $("#queue-badge").textContent = `作业：${s.running_jobs} 运行 / ${s.queued_jobs} 排队${s.failed_jobs ? ` / ${s.failed_jobs} 失败` : ""}`;
-    $("#queue-badge").className = `pill ${s.failed_jobs > 0 ? "warn" : (s.running_jobs > 0 ? "ok" : "muted")}`;
+
+    $("#worker-badge").textContent = `活跃 Worker：${s.active_workers}${s.stale_workers ? ` / 离线 ${s.stale_workers}` : ""}`;
+    $("#worker-badge").className = `pill ${s.active_workers > 0 ? "ok" : (s.stale_workers > 0 ? "warn" : "muted")}`;
+
+    const qParts = [`${s.running_jobs} 运行`, `${s.queued_jobs} 排队`];
+    if (staleLeased > 0) qParts.push(`${staleLeased} 待回收`);
+    if (s.failed_jobs > 0) qParts.push(`${s.failed_jobs} 失败`);
+    $("#queue-badge").textContent = `作业：${qParts.join(" / ")}`;
+    $("#queue-badge").className = `pill ${s.failed_jobs > 0 ? "danger" : (s.running_jobs > 0 ? "ok" : (staleLeased > 0 ? "warn" : "muted"))}`;
     $("#privacy-note").textContent = m.privacy_notice || "";
   }
 
@@ -161,26 +182,66 @@
     const d = state.data;
     const s = d.summary;
     const m = s.metrics;
-    $("#kicker").textContent = `ALE V4 FULL-SCALE PRODUCTION · ${d.meta.taxonomy_version} · ${d.meta.host}`;
+    const rg = d.review_governance || {};
+    const enqueued = Number(m.enqueued || 0);
+    const activeDirs = Number(s.directions_active || 0);
+
+    $("#kicker").textContent = `ALE V4 FULL-SCALE PRODUCTION · ${d.meta.policy_version || d.meta.taxonomy_version} · ${d.meta.host}`;
     $("#hero-summary").innerHTML =
       `共规划 <strong>${s.directions_total}</strong> 个研究方向（<strong>${s.fields_total}</strong> 大类 / <strong>${s.areas_total}</strong> 小类），` +
-      `安全可生产 <strong>${s.directions_safe}</strong> 个方向（首轮计划 <strong>${m.planned}</strong> 道独立候选题）。` +
-      `当前已产出合格题 <strong>${m.qualified}</strong> 道，覆盖 <strong>${s.fields_covered}/${s.fields_total}</strong> 大类、` +
+      `安全可生产 <strong>${s.directions_safe}</strong> 个方向（含条件准入 <strong>${rg.approved_scoped || 0}</strong> 个，首轮总预算 <strong>${m.planned}</strong> 题）。` +
+      `当前已排产入队 <strong>${enqueued}</strong> 题（涉及 <strong>${activeDirs}</strong> 个方向），` +
+      `已产出最终合格题 <strong>${m.qualified}</strong> 道，覆盖 <strong>${s.fields_covered}/${s.fields_total}</strong> 大类、` +
       `<strong>${s.areas_covered}/${s.areas_total}</strong> 小类、<strong>${s.directions_covered}/${s.directions_safe}</strong> 安全方向。`;
 
     $("#safety-pills").innerHTML = [
-      `<span class="pill ok">可生产 Safe：${s.directions_safe}</span>`,
-      `<span class="pill danger">生物安全跳过：${s.directions_skipped_safety}</span>`,
-      `<span class="pill warn">待人工复核：${s.directions_needs_review}</span>`,
-      `<span class="pill muted">路线分布 A:${s.routes.A} · B:${s.routes.B} · P:${s.routes.P} · C:${s.routes.C} · R:${s.routes.R}</span>`,
+      `<span class="pill ok">可生产 Safe：${s.directions_safe}${rg.approved_scoped ? `（含条件准入 ${rg.approved_scoped}）` : ""}</span>`,
+      `<span class="pill danger">生物安全跳过：${s.directions_skipped_safety}${rg.rejected_by_review ? `（${rg.immutable_redlines} 红线 + ${rg.rejected_by_review} 复核否决）` : ""}</span>`,
+      `<span class="pill warn">待复核暂缓：${s.directions_needs_review}</span>`,
+      `<span class="pill muted">路线 A:${s.routes.A} · B:${s.routes.B} · P:${s.routes.P} · C:${s.routes.C} · R:${s.routes.R}</span>`,
     ].join("");
+
+    const batches = d.batches || [];
+    const bStrip = $("#batches-strip");
+    if (batches.length > 0) {
+      bStrip.hidden = false;
+      bStrip.innerHTML = `<span class="b-title">批次动态：</span>` + batches.map((b) => {
+        const active = state.filters.batch === b.batch_id;
+        const modeTag = b.probe_mode === "matrix_3" ? "3-Model 矩阵" : "Codex 探针";
+        const synthTag = b.synthesizer_mode === "agent" ? "Agent 合成" : "模板合成";
+        return `<button type="button" class="batch-chip ${active ? "active" : ""}" data-batch-filter="${esc(b.batch_id)}" title="点击筛选该批次涉及的研究方向">
+          <b>${esc(b.batch_id)}</b>
+          <span>${esc(modeTag)} · ${esc(synthTag)}</span>
+          <span>入队 ${b.enqueued} · 合格 ${b.qualified} · 运行 ${b.running_jobs}</span>
+        </button>`;
+      }).join("") + (state.filters.batch ? `<button type="button" class="plain mini" id="clear-batch-filter">查看全部批次</button>` : "");
+
+      bStrip.querySelectorAll("[data-batch-filter]").forEach((btn) => {
+        btn.onclick = () => {
+          const bid = btn.dataset.batchFilter;
+          state.filters.batch = state.filters.batch === bid ? "" : bid;
+          state.level = "directions";
+          renderAll();
+        };
+      });
+      const clrB = $("#clear-batch-filter");
+      if (clrB) {
+        clrB.onclick = () => {
+          state.filters.batch = "";
+          renderAll();
+        };
+      }
+    } else {
+      bStrip.hidden = true;
+    }
 
     $("#track-bars").innerHTML = d.tracks.map((tr) => {
       const pct = tr.directions_safe ? (tr.directions_covered / tr.directions_safe) * 100 : 0;
+      const actSub = tr.directions_active ? ` · 在制 ${tr.directions_active}` : "";
       return `<button type="button" class="track-row" data-track-jump="${esc(tr.track)}">
         <b>${esc(tr.track)}</b>
         <span class="bar ${tr.track === "Biology" ? "bio" : ""}"><i style="width:${pct.toFixed(1)}%"></i></span>
-        <strong>${tr.directions_covered} <small>/ ${tr.directions_safe} (${pct.toFixed(1)}%)</small></strong>
+        <strong>${tr.directions_covered} <small>/ ${tr.directions_safe} (${pct.toFixed(1)}%${actSub})</small></strong>
       </button>`;
     }).join("");
 
@@ -199,12 +260,14 @@
   function renderKPIs() {
     const m = state.data.summary.metrics;
     const s = state.data.summary;
+    const enq = Number(m.enqueued || 0);
     const items = [
-      ["Planned 计划题数", m.planned, `安全方向 ${s.directions_safe} × 5`, ""],
-      ["Designed 已设计题卡", m.designed, fmtPct(m.designed, m.planned), ""],
-      ["Built 已构建题包", m.built, fmtPct(m.built, m.planned), ""],
+      ["Planned 总规划题数", m.planned, `安全方向 ${s.directions_safe} × 5`, ""],
+      ["Enqueued 已排产入队", enq, `涉及 ${s.directions_active || 0} 个研究方向`, enq > 0 ? "accent" : ""],
+      ["Designed 已设计题卡", m.designed, enq ? `占已入队 ${fmtPct(m.designed, enq)}` : fmtPct(m.designed, m.planned), ""],
+      ["Built 已构建题包", m.built, enq ? `占已入队 ${fmtPct(m.built, enq)}` : fmtPct(m.built, m.planned), ""],
       ["Probe Ready 待探针", m.probe_ready, "通过 S5 预检", ""],
-      ["Probe Passed 难度达标", m.probe_passed, "通过 S6 Codex 探针", "accent"],
+      ["Probe Passed 难度达标", m.probe_passed, "通过 S6 前沿探针", "accent"],
       ["Too Easy 过易待加难", m.too_easy, `累计加难 ${s.hardening_rounds_total} 轮`, m.too_easy ? "warn" : ""],
       ["Technical Passed 技术通过", m.technical_passed, "通过 S7 T01–T16", "accent"],
       ["Scientific Passed 科学通过", m.scientific_passed, "通过 S8 对抗审核", "accent"],
@@ -213,7 +276,7 @@
       ["ALE Reserve 储备", m.ale_reserve, "替换与更新池", ""],
       ["Partner Reserved 兄弟榜", m.partner_reserved, "SLE 等共享候选", ""],
       ["Training Eligible 训练池", m.training_eligible, "题族隔离合规", ""],
-      ["Cost 累计消耗", fmtCost(m.cost_usd), `技术重试 ${s.technical_retries_total} 次`, ""],
+      ["Cost 累计消耗", fmtCost(m.cost_usd), `探针/技术重试 ${s.technical_retries_total} 次`, ""],
       ["Blocked 阻塞数", m.blocked, `退修 ${s.repair_rounds_total} 轮`, m.blocked ? "danger" : ""],
     ];
     $("#kpi-grid").innerHTML = items.map(([label, val, sub, cls]) =>
@@ -262,28 +325,55 @@
       </div>`;
     }).join("");
 
+    const pm = d.probe_matrix;
+    const pStrip = $("#probe-matrix-strip");
+    if (pm && Array.isArray(pm.families)) {
+      pStrip.innerHTML =
+        `<div class="pm-head"><b>S6 三模型探针实测回执</b><span>3-Model 矩阵裁决 ${pm.matrix_3_decisions || 0} 次 · 单模型裁决 ${pm.single_model_decisions || 0} 次</span></div>` +
+        `<div class="pm-grid">` +
+        pm.families.map((f) => {
+          const rateStr = f.completed > 0 ? `${f.solved}/${f.completed} 解出` : "待运行";
+          const errStr = f.errors > 0 ? ` · ${f.errors} 异常/超时` : "";
+          const durStr = f.avg_duration_s > 0 ? ` · 均耗时 ${f.avg_duration_s}s` : "";
+          return `<div class="pm-card">
+            <b>${esc(f.label)}</b>
+            <span>累计 ${f.runs} 次 (${esc(rateStr)}${esc(errStr)}${esc(durStr)})</span>
+          </div>`;
+        }).join("") +
+        `</div>`;
+    } else {
+      pStrip.innerHTML = "";
+    }
+
     const s = d.summary;
+    const rg = d.review_governance || {};
     $("#loop-counters").innerHTML =
       `<span>自动加难累计 <b>${s.hardening_rounds_total}</b> 轮</span>` +
       `<span>自动退修累计 <b>${s.repair_rounds_total}</b> 轮</span>` +
-      `<span>技术重试累计 <b>${s.technical_retries_total}</b> 次</span>`;
+      `<span>探针/技术重试 <b>${s.technical_retries_total}</b> 次</span>` +
+      `<span>安全条件准入 <b>${rg.approved_scoped || 0}</b> 项 / 回滚 <b>${rg.rollback_events || 0}</b> 次</span>`;
   }
 
   function filteredDirections() {
     const f = state.filters;
     const q = f.q.trim().toLowerCase();
     return state.data.directions.filter((r) => {
+      if (f.batch && !(r.batches || []).includes(f.batch)) return false;
       if (f.track && r.track !== f.track) return false;
       if (f.field && r.field_id !== f.field) return false;
       if (f.area && r.area_id !== f.area) return false;
       if (f.route && r.route !== f.route) return false;
-      if (f.safety && r.safety_status !== f.safety) return false;
+      if (f.safety === "approved_scoped") {
+        if (!(r.safety_status === "safe" && r.review_decision === "approve_scoped")) return false;
+      } else if (f.safety && r.safety_status !== f.safety) {
+        return false;
+      }
       if (f.cov === "covered" && r.metrics.qualified <= 0) return false;
       if (f.cov === "uncovered_safe" && !(r.safety_status === "safe" && r.metrics.qualified === 0)) return false;
       if (f.cov === "has_blocked" && r.metrics.blocked <= 0) return false;
-      if (f.cov === "in_progress" && (r.metrics.designed + r.metrics.built + r.metrics.probe_ready) <= 0) return false;
+      if (f.cov === "in_progress" && ((r.metrics.enqueued || 0) + r.metrics.designed + r.metrics.built) <= 0) return false;
       if (q) {
-        const hay = `${r.direction_id} ${r.direction_name} ${r.field_name} ${r.area_name} ${r.route} ${r.safety_status} ${(r.blocked_reasons || []).join(" ")}`.toLowerCase();
+        const hay = `${r.direction_id} ${r.direction_name} ${r.field_name} ${r.area_name} ${r.route} ${r.safety_status} ${r.review_decision || ""} ${(r.batches || []).join(" ")} ${(r.blocked_reasons || []).join(" ")}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -292,6 +382,7 @@
 
   function renderTrail() {
     const parts = [];
+    if (state.filters.batch) parts.push(`批次：<b>${esc(state.filters.batch)}</b>`);
     if (state.filters.track) parts.push(`赛道：<b>${esc(state.filters.track)}</b>`);
     if (state.filters.field) {
       const fo = state.data.fields.find((x) => x.field_id === state.filters.field);
@@ -307,12 +398,13 @@
     const clr = $("#clear-trail");
     if (clr) {
       clr.onclick = () => {
+        state.filters.batch = "";
         state.filters.track = "";
         state.filters.field = "";
         state.filters.area = "";
         $("#f-track").value = "";
         populateDropdowns();
-        renderDiscipline();
+        renderAll();
       };
     }
   }
@@ -320,6 +412,7 @@
   function metricHeaders() {
     return `
       <th class="num">Planned</th>
+      <th class="num">Enqueued</th>
       <th class="num">Designed</th>
       <th class="num">Built</th>
       <th class="num">Probe Ready</th>
@@ -340,6 +433,7 @@
   function metricCells(m) {
     return (
       numCell(m.planned) +
+      numCell(m.enqueued, "hi") +
       numCell(m.designed) +
       numCell(m.built) +
       numCell(m.probe_ready) +
@@ -365,7 +459,7 @@
     $("#cnt-areas").textContent = `${s.areas_covered} / ${s.areas_total}`;
     $("#pct-areas").textContent = fmtPct(s.areas_covered, s.areas_total);
     $("#cnt-directions").textContent = `${s.directions_covered} / ${s.directions_safe}`;
-    $("#pct-directions").textContent = `${fmtPct(s.directions_covered, s.directions_safe)} (总 ${s.directions_total})`;
+    $("#pct-directions").textContent = `在制 ${s.directions_active || 0} · 总 ${s.directions_total}`;
 
     document.querySelectorAll("#level-views button").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.level === state.level));
@@ -389,7 +483,7 @@
       rowsHtml = visibleFields.map((f) => `<tr>
         <td class="name-col">
           <button type="button" class="drill" data-drill-field="${esc(f.field_id)}">${esc(f.code)} · ${esc(f.name)} →</button>
-          <small>${f.areas_covered}/${f.areas_total} 小类已覆盖</small>
+          <small>${f.areas_covered}/${f.areas_total} 小类已覆盖${f.directions_active ? ` · ${f.directions_active} 方向在制` : ""}</small>
         </td>
         <td><span class="tag ${esc(f.track)}">${esc(f.track)}</span></td>
         <td class="num"><b>${f.directions_covered}</b> / ${f.directions_safe} <small>(${f.directions_total})</small></td>
@@ -405,7 +499,7 @@
       rowsHtml = visibleAreas.map((a) => `<tr>
         <td class="name-col">
           <button type="button" class="drill" data-drill-area="${esc(a.area_id)}" data-parent-field="${esc(a.field_id)}">${esc(a.name)} →</button>
-          <small>${esc(a.code)}</small>
+          <small>${esc(a.code)}${a.directions_active ? ` · ${a.directions_active} 方向在制` : ""}</small>
         </td>
         <td><span class="tag ${esc(a.track)}">${esc(a.track)}</span> ${esc(a.field_name)}</td>
         <td class="num"><b>${a.directions_covered}</b> / ${a.directions_safe} <small>(${a.directions_total})</small></td>
@@ -413,13 +507,17 @@
         ${metricCells(a.metrics)}
       </tr>`).join("");
     } else {
-      thead.innerHTML = `<tr><th>研究方向 (Direction)</th><th>路线 / 安全</th><th>难度分布</th>${metricHeaders()}<th>阻塞 / 备注</th></tr>`;
+      thead.innerHTML = `<tr><th>研究方向 (Direction)</th><th>路线 / 安全</th><th>难度分布</th>${metricHeaders()}<th>阶段 / 备注</th></tr>`;
       shownCount = dirs.length;
       rowsHtml = dirs.map((r) => {
         const dc = r.difficulty_counts || {};
         const diffStr = Object.entries(dc).filter(([, v]) => v > 0).map(([k, v]) => `${k}:${v}`).join(" ") || "—";
         const rowCls = r.safety_status === "skipped_safety" ? "row-skipped" : (r.safety_status === "needs_review" ? "row-review" : "");
-        const note = r.blocked_reasons?.length ? r.blocked_reasons.join("; ") : (r.safety_status !== "safe" ? r.safety_rationale : (r.direction_status || "—"));
+        const stageSummary = Object.entries(r.stage_counts || {}).map(([st, c]) => `${STAGE_LABELS[st] || st}:${c}`).join(" · ");
+        const note = r.blocked_reasons?.length
+          ? r.blocked_reasons.join("; ")
+          : (stageSummary || (r.safety_status !== "safe" || r.review_decision ? r.safety_rationale : (r.direction_status || "—")));
+        const bKey = safetyBadgeKey(r);
         return `<tr class="${rowCls}">
           <td class="name-col">
             <b>${esc(r.direction_name)}</b>
@@ -427,7 +525,7 @@
           </td>
           <td>
             <span class="tag ${esc(r.route)}">${esc(r.route)}</span>
-            <span class="tag ${esc(r.safety_status)}">${esc(SAFETY_LABELS[r.safety_status] || r.safety_status)}</span>
+            <span class="tag ${esc(bKey)}">${esc(SAFETY_LABELS[bKey] || r.safety_status)}</span>
           </td>
           <td><code>${esc(diffStr)}</code></td>
           ${metricCells(r.metrics)}
@@ -478,6 +576,7 @@
         <td><code>${esc(q.queue)}</code></td>
         ${numCell(q.queued, "warn")}
         ${numCell(q.running, "hi")}
+        ${numCell(q.stale_leased || 0, "warn")}
         ${numCell(q.done)}
         ${numCell(q.failed, "err")}
       </tr>`
@@ -493,8 +592,8 @@
       ? workers.map((w) => `<tr>
           <td><code>${esc(w.worker_id)}</code></td>
           <td>${esc(w.hostname)}</td>
-          <td><span class="pill ${w.status === "active" ? "ok" : (w.status === "stale" ? "danger" : "muted")}">${esc(w.status)}</span></td>
-          <td><small>${esc((w.queues || []).join(", "))}</small></td>
+          <td><span class="pill ${w.status === "active" ? "ok" : (w.status === "stale" ? "warn" : "muted")}">${esc(w.status)}</span></td>
+          <td><small>${esc((w.queues || []).length ? w.queues.join(", ") : "all")}</small></td>
           <td>${esc(fmtTime(w.last_heartbeat_at))} <small>(${w.age_seconds}s前)</small></td>
           <td><code>${esc(w.current_job_id || "—")}</code></td>
         </tr>`).join("")
@@ -504,13 +603,17 @@
     $("#validation-checks").innerHTML = checks.length
       ? checks.map((c) => {
           const tot = c.passed + c.failed;
-          return `<div class="check-box"><b>${esc(c.code)}</b><div>通过 ${c.passed} / ${tot} (${fmtPct(c.passed, tot)})</div></div>`;
+          const title = c.name ? `${c.code} · ${c.name}` : c.code;
+          return `<div class="check-box ${c.failed === 0 && c.passed > 0 ? "ok" : ""}"><b>${esc(title)}</b><div>通过 ${c.passed} / ${tot} (${fmtPct(c.passed, tot)})</div></div>`;
         }).join("")
       : `<div class="empty">任务完成 S7 内部技术验收（T01–T16）后将在此展示单项通过率。</div>`;
   }
 
   function renderQualityPanel() {
     const d = state.data;
+    const s = d.summary;
+    const rg = d.review_governance || {};
+
     const blocked = d.directions
       .filter((r) => r.metrics.blocked > 0)
       .sort((a, b) => b.metrics.blocked - a.metrics.blocked);
@@ -529,32 +632,47 @@
         </div>`).join("")
       : `<div class="empty">暂无阶段流转事件；远端 Worker 启动后将自动显示实时状态跃迁。</div>`;
 
-    const auditDirs = d.directions.filter((r) => r.safety_status !== "safe");
-    $("#safety-audit-body").innerHTML = auditDirs.map((r) =>
-      `<tr class="${r.safety_status === "skipped_safety" ? "row-skipped" : "row-review"}">
+    const titleEl = $("#safety-audit-title");
+    if (titleEl) {
+      titleEl.textContent =
+        `生物安全门禁与可回滚复核台账（${s.directions_skipped_safety} 跳过 / ${s.directions_needs_review} 待复核 / ${rg.approved_scoped || 0} 条件准入）`;
+    }
+    const subEl = $("#safety-audit-sub");
+    if (subEl) {
+      subEl.textContent =
+        `策略版本 ${d.meta.policy_version || "ale.biosecurity.v4.1"} · 不可逾越红线 ${rg.immutable_redlines ?? s.directions_skipped_safety} 项 · 复核否决 ${rg.rejected_by_review || 0} 项 · 回滚事件 ${rg.rollback_events || 0} 次`;
+    }
+
+    const auditDirs = d.directions.filter(
+      (r) => r.safety_status !== "safe" || r.review_decision
+    );
+    $("#safety-audit-body").innerHTML = auditDirs.map((r) => {
+      const bKey = safetyBadgeKey(r);
+      const rowCls = r.safety_status === "skipped_safety" ? "row-skipped" : (r.safety_status === "needs_review" ? "row-review" : "");
+      return `<tr class="${rowCls}">
         <td><code>${esc(r.direction_id)}</code></td>
         <td><span class="tag ${esc(r.track)}">${esc(r.track)}</span> ${esc(r.field_name)}</td>
         <td>${esc(r.direction_name)}</td>
         <td><span class="tag ${esc(r.route)}">${esc(r.route)}</span></td>
-        <td><span class="tag ${esc(r.safety_status)}">${esc(SAFETY_LABELS[r.safety_status] || r.safety_status)}</span></td>
+        <td><span class="tag ${esc(bKey)}">${esc(SAFETY_LABELS[bKey] || r.safety_status)}</span></td>
         <td><small>${esc(r.safety_rationale)}</small></td>
-      </tr>`
-    ).join("");
+      </tr>`;
+    }).join("");
   }
 
   function exportCSV() {
     const dirs = filteredDirections();
     const header = [
-      "direction_id", "track", "field", "area", "direction", "route", "safety_status",
-      "planned", "designed", "built", "probe_ready", "probe_passed", "too_easy",
+      "direction_id", "track", "field", "area", "direction", "route", "safety_status", "review_decision",
+      "planned", "enqueued", "designed", "built", "probe_ready", "probe_passed", "too_easy",
       "technical_passed", "scientific_passed", "qualified", "ale_selected", "ale_reserve",
       "partner_reserved", "training_eligible", "cost_usd", "blocked", "updated_at",
     ];
     const rows = dirs.map((r) => {
       const m = r.metrics;
       return [
-        r.direction_id, r.track, r.field_name, r.area_name, r.direction_name, r.route, r.safety_status,
-        m.planned, m.designed, m.built, m.probe_ready, m.probe_passed, m.too_easy,
+        r.direction_id, r.track, r.field_name, r.area_name, r.direction_name, r.route, r.safety_status, r.review_decision || "",
+        m.planned, m.enqueued || 0, m.designed, m.built, m.probe_ready, m.probe_passed, m.too_easy,
         m.technical_passed, m.scientific_passed, m.qualified, m.ale_selected, m.ale_reserve,
         m.partner_reserved, m.training_eligible, m.cost_usd, m.blocked, r.updated_at,
       ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",");
@@ -581,14 +699,14 @@
   }
 
   function resetFilters() {
-    state.filters = { q: "", track: "", field: "", area: "", route: "", safety: "", cov: "" };
+    state.filters = { q: "", track: "", field: "", area: "", route: "", safety: "", cov: "", batch: "" };
     $("#q").value = "";
     $("#f-track").value = "";
     $("#f-route").value = "";
     $("#f-safety").value = "";
     $("#f-cov").value = "";
     populateDropdowns();
-    renderDiscipline();
+    renderAll();
   }
 
   function bindEvents() {
