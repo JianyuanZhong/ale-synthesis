@@ -561,6 +561,111 @@
     });
   }
 
+  const workerCSS=document.createElement("style");
+  workerCSS.textContent=`
+    .two-col>.card,.split-sub>*,.analytics-grid>.card,.bar-list,.intro>*,.comparison,.track-row>*{min-width:0}
+    .b-fill,.track-fill{display:block;max-width:100%}
+    .tag-cloud .pill{white-space:normal;overflow-wrap:anywhere}
+    #workers small{color:var(--dim)}
+    #workers td{font-variant-numeric:tabular-nums}
+    #workers td:nth-child(1){color:var(--green-dark)}
+    @media(max-width:760px){
+      #workers{scroll-margin-top:12px!important;padding:12px}
+      #workers .table-scroll{border:0}
+      #workers table,#workers tbody{display:block}
+      #workers thead{display:none}
+      #workers tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;padding:10px}
+      #workers td{padding:0;border:0;white-space:normal;font-size:12px;overflow-wrap:anywhere}
+      #workers td:first-child{grid-column:1/3;font-size:14px}
+      #workers td:nth-child(2){text-align:right}
+      #workers td:nth-child(3),#workers td:nth-child(4){grid-column:1/-1}
+      #workers td:nth-child(3) br{display:none}
+      #workers td:nth-child(3) small{margin-left:6px}
+      #workers td:nth-child(n+5){border-top:1px solid var(--line);padding-top:5px}
+      #workers td:nth-child(n+5):before{display:block;font-size:11px;color:var(--dim)}
+      #workers td:nth-child(5):before{content:"已运行"}
+      #workers td:nth-child(6):before{content:"心跳间隔"}
+      #workers td:nth-child(7):before{content:"完成作业"}
+    }`;
+  document.head.append(workerCSS);
+  const localBoard = location.origin === "http://127.0.0.1:18747";
+  let board = null, pending = false;
+  const workerBox = $("#worker-body").closest("article");
+  const tagsBox = $("#cap-tags").closest("article");
+  tagsBox.parentElement.replaceWith(tagsBox);
+  tagsBox.style.marginTop = "16px";
+  workerBox.id = "workers";
+  workerBox.style.cssText = "margin-bottom:16px;scroll-margin-top:100px";
+  $("#panel-capability").prepend(workerBox);
+  workerBox.querySelector("h2").textContent = "全量生产 · Worker 状态";
+  workerBox.querySelector("small").id = "worker-time";
+  workerBox.querySelector("thead tr").innerHTML = "<th>Worker</th><th>状态</th><th>当前阶段 / 队列</th><th>研究方向 / 题号</th><th>已运行</th><th>心跳间隔</th><th>完成作业</th>";
+  workerBox.querySelector(".table-scroll").insertAdjacentHTML("beforebegin",
+    '<div id="worker-summary" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"></div><p id="worker-detail" style="color:var(--dim);font-size:13px"></p>');
+  const tab = document.querySelector('[data-panel="capability"]');
+  tab.textContent = "2. Worker 状态与算力队列";
+  const link=document.createElement("a");
+  link.href="#workers"; link.textContent="查看 Worker ↘";link.className="pill ok";
+  $("#worker-badge").after(link);
+  function showWorkers(){
+    tab.click();
+    requestAnimationFrame(()=>workerBox.scrollIntoView({block:"start"}));
+  }
+  link.onclick=()=>{if(state.data)showWorkers()};
+  function duration(value){
+    const n=Math.max(0,Math.floor(value));
+    return n>=3600?Math.floor(n/3600)+"时 "+Math.floor(n%3600/60)+"分":n>=60?Math.floor(n/60)+"分 "+(n%60)+"秒":n+"秒";
+  }
+  function paintWorkers(b){
+    if(b && (!board || board.asof<=b.asof))board=b;
+    if(!board)return;
+    const {rows,capacity:c,asof,queues:q}=board;
+    const age=Date.now()/1000-asof;
+    const stale=age>(localBoard?50:600);
+    const labels={busy:"运行",idle:"待命",paused:"暂停领取",offline:"离线"};
+    const colors={busy:"ok",idle:"muted",paused:"warn",offline:"danger"};
+    const quota={ok:"近期请求成功",unconfirmed:"等待新回执",limited:"限速",exhausted:"额度耗尽",cooldown:"429 冷却",unavailable:"用量源不可用"};
+    const reasons={critical:"服务器压力高，暂停领取",high:"高负载降并发",busy:"负载降并发",guarded:"保守调度",steady:"稳定运行",headroom:"有余量",exhausted:"暂停模型作业",cooldown:"暂停模型作业",unavailable:"等待用量记录",limited:"限制模型并发"};
+    const now=fmtTime(new Date(asof*1000).toISOString());
+    $("#worker-time").textContent=(stale?"历史数据 · ":localBoard?"本机直连 · 约 15 秒刷新 · ":"公开快照 · 约 3 分钟同步 · ")+now;
+    const busy=rows.filter(w=>w.state==="busy").length,online=rows.filter(w=>w.state!=="offline").length;
+    const delayed=asof-c.at>75;
+    const badges=["在线 "+online+" / "+rows.length,"运行 "+busy,"并发上限 "+(delayed?0:c.limit)+" / 24","排队 "+(q.queued||0),"Codex · "+(quota[c.quota]||"未知")];
+    $("#worker-summary").innerHTML=badges.map((v,i)=>'<span class="pill '+(stale||delayed||i===4&&c.quota!=="ok"||i===2&&c.limit<12?"warn":i===1?"ok":"muted")+'">'+esc(v)+'</span>').join("");
+    $("#worker-detail").textContent=(stale?"快照过期，请勿据此判断当前任务。 ":"")+(delayed?"调度信号过期，暂停领取":reasons[c.reason]||"调度中")+" · 1 分钟负载 / 核数 "+c.load+" · 可用内存 "+c.free_gib+" GiB · 模型作业上限 "+(delayed?0:c.model_cap)+" · 完成作业按阶段计数";
+    const names=new Map((state.data?.directions||[]).map(d=>[d.direction_id,d.direction_name]));
+    $("#worker-body").innerHTML=rows.map(w=>{
+      const stage=STAGE_LABELS[w.stage]||w.stage||"—";
+      const job=w.direction?esc(names.get(w.direction)||w.direction)+"<br><small>"+esc(w.direction+" / "+w.candidate)+"</small>":"—";
+      const status=stale?"历史 · "+labels[w.state]:labels[w.state];
+      return '<tr><td><b>'+esc(w.id)+'</b></td><td><span class="pill '+(stale?"muted":colors[w.state])+'">'+esc(status)+'</span></td><td>'+esc(stage)+'<br><small>'+esc(w.queue||"")+'</small></td><td style="white-space:normal;min-width:180px;max-width:380px">'+job+'</td><td>'+(w.since?duration(asof-w.since):"—")+'</td><td>'+(w.age==null?"—":duration(w.age))+'</td><td>'+Number(w.done)+'</td></tr>';
+    }).join("");
+    if(!stale){
+      $("#queue-badge").textContent="全量 · "+busy+" 运行 / "+(q.queued||0)+" 排队";
+      $("#queue-badge").className="pill "+(busy?"ok":"muted");
+      $("#worker-badge").textContent="全量 Worker 在线 "+online+" · 运行 "+busy;
+      $("#live-label").textContent=delayed?"调度信号延迟":busy?"全量生产中":c.limit===0?"高负载暂停领取":q.queued?"等待调度":"本批次队列已清空";
+      $("#live-dot").className="dot "+(busy?"live":"idle");
+    }
+  }
+  async function refreshWorkers(){
+    if(!localBoard||pending||!state.polling||document.hidden)return;
+    pending=true;
+    try {
+      const r=await fetch("./workers.json",{cache:"no-store"});
+      if(!r.ok)throw Error();
+      paintWorkers(await r.json());
+    }catch{paintWorkers();$("#worker-time").textContent="连接延迟 · "+(board?fmtTime(new Date(board.asof*1000).toISOString()):"暂未获取数据")}
+    finally{pending=false}
+  }
+  if(localBoard){
+    setInterval(refreshWorkers,15000);
+    document.addEventListener("visibilitychange",refreshWorkers);
+    $("#refresh-now").addEventListener("click",refreshWorkers);
+    refreshWorkers();
+  }
+  let firstPanel=true;
+
   function renderCapabilityPanel() {
     const d = state.data;
     const slots = d.capabilities.q_slots || [];
@@ -589,18 +694,11 @@
       ? caps.map((c) => `<span class="pill muted">${esc(c.name)} <b>${c.count}</b></span>`).join("")
       : `<div class="empty">任务进入 S2/S3 后将在此展示科研能力标签分布。</div>`;
 
-    const workers = d.workers || [];
-    $("#worker-body").innerHTML = workers.length
-      ? workers.map((w) => `<tr>
-          <td><code>${esc(w.worker_id)}</code></td>
-          <td>${esc(w.hostname)}</td>
-          <td><span class="pill ${w.status === "active" ? "ok" : (w.status === "stale" ? "warn" : "muted")}">${esc(w.status)}</span></td>
-          <td><small>${esc((w.queues || []).length ? w.queues.join(", ") : "all")}</small></td>
-          <td>${esc(fmtTime(w.last_heartbeat_at))} <small>(${w.age_seconds}s前)</small></td>
-          <td><code>${esc(w.current_job_id || "—")}</code></td>
-        </tr>`).join("")
-      : `<tr><td colspan="6" class="empty">当前尚无注册 Worker 心跳记录。</td></tr>`;
-
+    paintWorkers(d.meta.production);
+    if(firstPanel){
+      firstPanel=false;
+      if(location.hash==="#workers")showWorkers();
+    }
     const checks = d.validation_checks || [];
     $("#validation-checks").innerHTML = checks.length
       ? checks.map((c) => {
