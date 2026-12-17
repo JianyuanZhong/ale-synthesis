@@ -152,13 +152,15 @@
     const s = d.summary;
     const m = d.meta;
     const staleLeased = Number(s.stale_leased_jobs || 0);
-    const live = s.active_workers > 0 || s.running_jobs > 0;
-    $("#live-dot").className = `dot ${live ? "live" : (staleLeased > 0 ? "idle" : "idle")}`;
-    $("#live-label").textContent = live
-      ? "实时合成运行中"
-      : (staleLeased > 0
-          ? "Worker 待恢复（存在待回收租约）"
-          : (m.data_mode === "live_db" ? "数据库已接入（当前待命）" : "基线排产就绪（等待批次启动）"));
+    const age = Date.now() - Date.parse(m.generated_at);
+    const stale = !Number.isFinite(age) || age > 10 * 60000;
+    const live = !stale && s.active_workers > 0 && s.running_jobs > 0;
+    $("#live-dot").className = "dot " + (stale ? "err" : live ? "live" : "idle");
+    $("#live-label").textContent = stale ? "快照已过期，以下为历史状态"
+      : staleLeased > 0 ? "存在待回收任务"
+      : live ? "合成运行中"
+      : s.active_workers > 0 ? "Worker 待命"
+      : s.queued_jobs > 0 ? "有任务排队，暂无在线 Worker" : "当前无运行任务";
 
     const batchCount = Number(m.batches_count || 0);
     const latestBatch = m.batch?.batch_id || "—";
