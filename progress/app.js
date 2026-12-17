@@ -268,7 +268,9 @@
       ["Enqueued 已排产入队", enq, `涉及 ${s.directions_active || 0} 个研究方向`, enq > 0 ? "accent" : ""],
       ["Designed 已设计题卡", m.designed, enq ? `占已入队 ${fmtPct(m.designed, enq)}` : fmtPct(m.designed, m.planned), ""],
       ["Built 已构建题包", m.built, enq ? `占已入队 ${fmtPct(m.built, enq)}` : fmtPct(m.built, m.planned), ""],
-      ["Probe Ready 待探针", m.probe_ready, "通过 S5 预检", ""],
+      ["累计进入探针", m.probe_ready, "所有批次 · 按题去重", ""],
+      ["全量批 · 等待探针", "—", "只计排队中的作业", "accent", "probe-wait"],
+      ["全量批 · 探针运行中", "—", "当前占用 / 目标槽位", "accent", "probe-run"],
       ["Probe Passed 难度达标", m.probe_passed, "通过 S6 前沿探针", "accent"],
       ["Too Easy 过易待加难", m.too_easy, `累计加难 ${s.hardening_rounds_total} 轮`, m.too_easy ? "warn" : ""],
       ["Technical Passed 技术通过", m.technical_passed, "通过 S7 T01–T16", "accent"],
@@ -281,8 +283,8 @@
       ["Cost 累计消耗", fmtCost(m.cost_usd), `探针/技术重试 ${s.technical_retries_total} 次`, ""],
       ["Blocked 阻塞数", m.blocked, `退修 ${s.repair_rounds_total} 轮`, m.blocked ? "danger" : ""],
     ];
-    $("#kpi-grid").innerHTML = items.map(([label, val, sub, cls]) =>
-      `<div class="kpi ${cls}">
+    $("#kpi-grid").innerHTML = items.map(([label, val, sub, cls, key]) =>
+      `<div class="kpi ${cls}" data-probe="${key||''}">
         <span class="k-label">${esc(label)}</span>
         <span class="k-val">${esc(val)}</span>
         <span class="k-sub">${esc(sub)}</span>
@@ -335,7 +337,7 @@
         `<div class="pm-grid">` +
         pm.families.map((f) => {
           const rateStr = f.completed > 0 ? `${f.solved}/${f.completed} 解出` : "待运行";
-          const errStr = f.errors > 0 ? ` · ${f.errors} 异常/超时` : "";
+          const errStr = (f.errors ? ` · ${f.errors} 服务异常` : "") + (f.solve_timeouts ? ` · ${f.solve_timeouts} 次用尽求解预算` : "");
           const durStr = f.avg_duration_s > 0 ? ` · 均耗时 ${f.avg_duration_s}s` : "";
           return `<div class="pm-card">
             <b>${esc(f.label)}</b>
@@ -417,7 +419,7 @@
       <th class="num">Enqueued</th>
       <th class="num">Designed</th>
       <th class="num">Built</th>
-      <th class="num">Probe Ready</th>
+      <th class="num">累计进入探针</th>
       <th class="num">Probe Pass</th>
       <th class="num">Too Easy</th>
       <th class="num">Tech Pass</th>
@@ -628,9 +630,17 @@
     const reasons={critical:"服务器压力高，暂停领取",high:"高负载降并发",busy:"负载降并发",guarded:"保守调度",steady:"稳定运行",headroom:"有余量",exhausted:"暂停模型作业",cooldown:"暂停模型作业",unavailable:"等待用量记录",limited:"限制模型并发"};
     const now=fmtTime(new Date(asof*1000).toISOString());
     $("#worker-time").textContent=(stale?"历史数据 · ":localBoard?"本机直连 · 约 15 秒刷新 · ":"公开快照 · 约 3 分钟同步 · ")+now;
+    const pr=board.probes;
+    if(pr){
+      for(const [id,value,desc] of [["probe-wait",pr.queued,"全量累计就绪 "+pr.ready+" 题"],["probe-run",pr.running,"目标 "+pr.target+" 个 · 配额 "+pr.share+"%"]]){
+        const item=document.querySelector('[data-probe="'+id+'"]');
+        if(item){item.querySelector(".k-val").textContent=value;item.querySelector(".k-sub").textContent=(stale?"历史 · ":"")+desc;}
+      }
+    }
     const busy=rows.filter(w=>w.state==="busy").length,online=rows.filter(w=>w.state!=="offline").length;
     const delayed=asof-c.at>75;
     const badges=["在线 "+online+" / "+rows.length,"运行 "+busy,"并发上限 "+(delayed?0:c.limit)+" / 24","排队 "+(q.queued||0),"Codex · "+(quota[c.quota]||"未知")];
+    if(pr)badges.push("探针 · 排队 "+pr.queued+" / 运行 "+pr.running+" / 目标 "+pr.target+"（"+pr.share+"%）");
     $("#worker-summary").innerHTML=badges.map((v,i)=>'<span class="pill '+(stale||delayed||i===4&&c.quota!=="ok"||i===2&&c.limit<12?"warn":i===1?"ok":"muted")+'">'+esc(v)+'</span>').join("");
     $("#worker-detail").textContent=(stale?"快照过期，请勿据此判断当前任务。 ":"")+(delayed?"调度信号过期，暂停领取":reasons[c.reason]||"调度中")+" · 1 分钟负载 / 核数 "+c.load+" · 可用内存 "+c.free_gib+" GiB · 模型作业上限 "+(delayed?0:c.model_cap)+" · 完成作业按阶段计数";
     const names=new Map((state.data?.directions||[]).map(d=>[d.direction_id,d.direction_name]));
