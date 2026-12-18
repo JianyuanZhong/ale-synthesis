@@ -1,7 +1,7 @@
 {
   "schema_version": "ale.public_progress.v1.1",
   "meta": {
-    "generated_at": "2026-12-18T16:37:21Z",
+    "generated_at": "2026-12-18T16:40:27Z",
     "taxonomy_version": "ale-v4.0-catalog-v3",
     "policy_version": "ale.biosecurity.v4.1",
     "data_mode": "live_db",
@@ -15,9 +15,9 @@
       "enqueued": 1170,
       "probe_passed": 37,
       "qualified": 37,
-      "running_jobs": 4,
+      "running_jobs": 7,
       "stale_leased_jobs": 0,
-      "queued_jobs": 1026,
+      "queued_jobs": 1023,
       "done_jobs": 3185,
       "created_at": "2026-12-17T07:45:45.642599+00:00",
       "updated_at": "2026-12-18T16:34:38.356085+00:00"
@@ -25,32 +25,32 @@
     "batches_count": 3,
     "host": "ALE",
     "production": {
-      "asof": 1797611840,
+      "asof": 1797612027,
       "probes": {
         "ready": 155,
-        "queued": 9,
-        "running": 2,
+        "queued": 7,
+        "running": 4,
         "share": 40,
         "target": 0
       },
       "capacity": {
         "batch": "ale-full-20261217",
-        "at": 1797611836,
+        "at": 1797612016,
         "limit": 0,
         "reason": "critical",
-        "load": 0.557,
-        "free_gib": 65.9,
-        "pressure": 63.26,
+        "load": 0.537,
+        "free_gib": 65.5,
+        "pressure": 55.06,
         "quota": "ok",
         "until": 0,
         "model_cap": 0,
-        "requests_5m": 29
+        "requests_5m": 45
       },
       "rows": [
         {
           "id": "ale-prod-1",
           "state": "busy",
-          "age": 5,
+          "age": 2,
           "done": 369,
           "direction": "molstruct.fold.landscape",
           "slot": "Q1",
@@ -63,7 +63,7 @@
         {
           "id": "ale-prod-2",
           "state": "busy",
-          "age": 0,
+          "age": 7,
           "done": 342,
           "direction": "cellmol.cycle.apopt",
           "slot": "Q1",
@@ -76,7 +76,7 @@
         {
           "id": "ale-prod-3",
           "state": "busy",
-          "age": 5,
+          "age": 2,
           "done": 215,
           "direction": "genomics.assembly.longread",
           "slot": "Q1",
@@ -89,7 +89,7 @@
         {
           "id": "ale-prod-4",
           "state": "busy",
-          "age": 4,
+          "age": 1,
           "done": 402,
           "direction": "global.environ.occup",
           "slot": "Q1",
@@ -101,57 +101,78 @@
         },
         {
           "id": "ale-prod-5",
-          "state": "paused",
-          "age": 9,
-          "done": 220
+          "state": "busy",
+          "age": 6,
+          "done": 220,
+          "direction": "therapeutics.pkpd.pbpk",
+          "slot": "Q1",
+          "candidate": "c01_q1",
+          "stage": "TOO_EASY_HARDENING",
+          "queue": "cpu_build",
+          "attempt": 1,
+          "since": 1797611869
         },
         {
           "id": "ale-prod-6",
-          "state": "paused",
-          "age": 6,
-          "done": 356
+          "state": "busy",
+          "age": 3,
+          "done": 356,
+          "direction": "evoeco.paleo.fossil",
+          "slot": "Q1",
+          "candidate": "c01_q1",
+          "stage": "S6_DIFFICULTY_PROBE",
+          "queue": "frontier_probe",
+          "attempt": 1,
+          "since": 1797611867
         },
         {
           "id": "ale-prod-7",
-          "state": "paused",
-          "age": 0,
-          "done": 362
+          "state": "busy",
+          "age": 7,
+          "done": 362,
+          "direction": "signals.neurosig.seizure",
+          "slot": "Q1",
+          "candidate": "c01_q1",
+          "stage": "S6_DIFFICULTY_PROBE",
+          "queue": "frontier_probe",
+          "attempt": 1,
+          "since": 1797611867
         },
         {
           "id": "ale-prod-8",
           "state": "paused",
-          "age": 7,
+          "age": 4,
           "done": 313
         },
         {
           "id": "ale-prod-9",
           "state": "paused",
-          "age": 8,
+          "age": 5,
           "done": 201
         },
         {
           "id": "ale-prod-10",
           "state": "paused",
-          "age": 7,
+          "age": 4,
           "done": 115
         },
         {
           "id": "ale-prod-11",
           "state": "paused",
-          "age": 3,
+          "age": 10,
           "done": 137
         },
         {
           "id": "ale-prod-12",
           "state": "paused",
-          "age": 0,
+          "age": 7,
           "done": 142
         }
       ],
       "queues": {
         "completed": 3185,
-        "leased": 4,
-        "queued": 1026
+        "leased": 7,
+        "queued": 1023
       },
       "tasks": {
         "blocked": 5,
@@ -172,9 +193,9 @@
       "enqueued": 1170,
       "probe_passed": 37,
       "qualified": 37,
-      "running_jobs": 4,
+      "running_jobs": 7,
       "stale_leased_jobs": 0,
-      "queued_jobs": 1026,
+      "queued_jobs": 1023,
       "done_jobs": 3185,
       "created_at": "2026-12-17T07:45:45.642599+00:00",
       "updated_at": "2026-12-18T16:34:38.356085+00:00"
@@ -230,9 +251,9 @@
       {
         "runner": "codex",
         "label": "Codex (GPT)",
-        "runs": 497,
-        "completed": 497,
-        "solved": 490,
+        "runs": 498,
+        "completed": 498,
+        "solved": 491,
         "errors": 0,
         "solve_timeouts": 10,
         "solve_rate": 0.9859,
@@ -305,8 +326,8 @@
     "technical_retries_total": 20,
     "active_workers": 12,
     "stale_workers": 0,
-    "queued_jobs": 1028,
-    "running_jobs": 4,
+    "queued_jobs": 1025,
+    "running_jobs": 7,
     "stale_leased_jobs": 0,
     "failed_jobs": 0
   },
@@ -483,8 +504,8 @@
   "queues": [
     {
       "queue": "cpu_build",
-      "queued": 1017,
-      "running": 2,
+      "queued": 1016,
+      "running": 3,
       "stale_leased": 0,
       "done": 683,
       "failed": 0
@@ -515,8 +536,8 @@
     },
     {
       "queue": "frontier_probe",
-      "queued": 11,
-      "running": 2,
+      "queued": 9,
+      "running": 4,
       "stale_leased": 0,
       "done": 514,
       "failed": 0
@@ -532,34 +553,14 @@
   ],
   "workers": [
     {
-      "worker_id": "ale-prod-11",
-      "hostname": "ALE",
-      "queues": [],
-      "status": "active",
-      "current_job_id": null,
-      "started_at": "2026-12-17T07:47:32.382602+00:00",
-      "last_heartbeat_at": "2026-12-18T16:37:17.543216+00:00",
-      "age_seconds": 2
-    },
-    {
-      "worker_id": "ale-prod-4",
-      "hostname": "ALE",
-      "queues": [],
-      "status": "active",
-      "current_job_id": "job-6948272386f9",
-      "started_at": "2026-12-17T07:47:32.376400+00:00",
-      "last_heartbeat_at": "2026-12-18T16:37:16.546353+00:00",
-      "age_seconds": 3
-    },
-    {
       "worker_id": "ale-prod-3",
       "hostname": "ALE",
       "queues": [],
       "status": "active",
       "current_job_id": "job-257f9dc378fd",
       "started_at": "2026-12-17T07:47:32.382624+00:00",
-      "last_heartbeat_at": "2026-12-18T16:37:15.664615+00:00",
-      "age_seconds": 4
+      "last_heartbeat_at": "2026-12-18T16:40:25.690910+00:00",
+      "age_seconds": 0
     },
     {
       "worker_id": "ale-prod-1",
@@ -568,18 +569,18 @@
       "status": "active",
       "current_job_id": "job-68ccf4ddef6d",
       "started_at": "2026-12-17T07:47:32.382550+00:00",
-      "last_heartbeat_at": "2026-12-18T16:37:15.345311+00:00",
-      "age_seconds": 4
+      "last_heartbeat_at": "2026-12-18T16:40:25.371293+00:00",
+      "age_seconds": 0
     },
     {
       "worker_id": "ale-prod-6",
       "hostname": "ALE",
       "queues": [],
       "status": "active",
-      "current_job_id": null,
+      "current_job_id": "job-72284e02fa62",
       "started_at": "2026-12-17T07:47:32.303735+00:00",
-      "last_heartbeat_at": "2026-12-18T16:37:14.055442+00:00",
-      "age_seconds": 6
+      "last_heartbeat_at": "2026-12-18T16:40:24.080704+00:00",
+      "age_seconds": 2
     },
     {
       "worker_id": "ale-prod-10",
@@ -588,8 +589,8 @@
       "status": "active",
       "current_job_id": null,
       "started_at": "2026-12-17T07:47:32.377854+00:00",
-      "last_heartbeat_at": "2026-12-18T16:37:13.680809+00:00",
-      "age_seconds": 6
+      "last_heartbeat_at": "2026-12-18T16:40:23.699602+00:00",
+      "age_seconds": 2
     },
     {
       "worker_id": "ale-prod-8",
@@ -598,8 +599,8 @@
       "status": "active",
       "current_job_id": null,
       "started_at": "2026-12-17T07:47:32.382001+00:00",
-      "last_heartbeat_at": "2026-12-18T16:37:13.382835+00:00",
-      "age_seconds": 6
+      "last_heartbeat_at": "2026-12-18T16:40:23.404727+00:00",
+      "age_seconds": 2
     },
     {
       "worker_id": "ale-prod-9",
@@ -608,18 +609,18 @@
       "status": "active",
       "current_job_id": null,
       "started_at": "2026-12-17T07:47:32.382519+00:00",
-      "last_heartbeat_at": "2026-12-18T16:37:12.187479+00:00",
-      "age_seconds": 7
+      "last_heartbeat_at": "2026-12-18T16:40:22.205406+00:00",
+      "age_seconds": 3
     },
     {
       "worker_id": "ale-prod-5",
       "hostname": "ALE",
       "queues": [],
       "status": "active",
-      "current_job_id": null,
+      "current_job_id": "job-7ee968e8e350",
       "started_at": "2026-12-17T07:47:32.381890+00:00",
-      "last_heartbeat_at": "2026-12-18T16:37:11.502378+00:00",
-      "age_seconds": 8
+      "last_heartbeat_at": "2026-12-18T16:40:21.527221+00:00",
+      "age_seconds": 4
     },
     {
       "worker_id": "ale-prod-2",
@@ -628,8 +629,8 @@
       "status": "active",
       "current_job_id": "job-667e80903c41",
       "started_at": "2026-12-17T07:47:32.382025+00:00",
-      "last_heartbeat_at": "2026-12-18T16:37:10.883966+00:00",
-      "age_seconds": 9
+      "last_heartbeat_at": "2026-12-18T16:40:20.912462+00:00",
+      "age_seconds": 5
     },
     {
       "worker_id": "ale-prod-12",
@@ -638,17 +639,37 @@
       "status": "active",
       "current_job_id": null,
       "started_at": "2026-12-17T07:47:32.381841+00:00",
-      "last_heartbeat_at": "2026-12-18T16:37:10.883921+00:00",
-      "age_seconds": 9
+      "last_heartbeat_at": "2026-12-18T16:40:20.902537+00:00",
+      "age_seconds": 5
     },
     {
       "worker_id": "ale-prod-7",
       "hostname": "ALE",
       "queues": [],
       "status": "active",
-      "current_job_id": null,
+      "current_job_id": "job-63c314251be2",
       "started_at": "2026-12-17T07:47:32.381867+00:00",
-      "last_heartbeat_at": "2026-12-18T16:37:10.254921+00:00",
+      "last_heartbeat_at": "2026-12-18T16:40:20.278581+00:00",
+      "age_seconds": 5
+    },
+    {
+      "worker_id": "ale-prod-11",
+      "hostname": "ALE",
+      "queues": [],
+      "status": "active",
+      "current_job_id": null,
+      "started_at": "2026-12-17T07:47:32.382602+00:00",
+      "last_heartbeat_at": "2026-12-18T16:40:17.560578+00:00",
+      "age_seconds": 8
+    },
+    {
+      "worker_id": "ale-prod-4",
+      "hostname": "ALE",
+      "queues": [],
+      "status": "active",
+      "current_job_id": "job-6948272386f9",
+      "started_at": "2026-12-17T07:47:32.376400+00:00",
+      "last_heartbeat_at": "2026-12-18T16:40:16.570828+00:00",
       "age_seconds": 9
     },
     {
@@ -659,7 +680,7 @@
       "current_job_id": null,
       "started_at": "2026-12-17T22:23:51.785882+00:00",
       "last_heartbeat_at": "2026-12-18T06:08:55.599670+00:00",
-      "age_seconds": 37704
+      "age_seconds": 37890
     },
     {
       "worker_id": "ale-prod-14",
@@ -669,7 +690,7 @@
       "current_job_id": null,
       "started_at": "2026-12-17T22:23:51.787951+00:00",
       "last_heartbeat_at": "2026-12-18T06:02:40.434494+00:00",
-      "age_seconds": 38079
+      "age_seconds": 38265
     },
     {
       "worker_id": "ale-cal-3",
@@ -679,7 +700,7 @@
       "current_job_id": null,
       "started_at": "2026-12-17T05:14:26.714787+00:00",
       "last_heartbeat_at": "2026-12-17T07:47:26.340117+00:00",
-      "age_seconds": 118193
+      "age_seconds": 118379
     },
     {
       "worker_id": "ale-cal-2",
@@ -689,7 +710,7 @@
       "current_job_id": null,
       "started_at": "2026-12-17T05:14:26.709368+00:00",
       "last_heartbeat_at": "2026-12-17T07:47:26.339864+00:00",
-      "age_seconds": 118193
+      "age_seconds": 118379
     },
     {
       "worker_id": "ale-cal-1",
@@ -699,7 +720,7 @@
       "current_job_id": null,
       "started_at": "2026-12-17T05:14:11.904949+00:00",
       "last_heartbeat_at": "2026-12-17T07:47:26.339250+00:00",
-      "age_seconds": 118193
+      "age_seconds": 118379
     },
     {
       "worker_id": "calib-v5-w2c",
@@ -709,7 +730,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T19:40:05.375989+00:00",
       "last_heartbeat_at": "2026-12-16T20:02:35.297873+00:00",
-      "age_seconds": 160484
+      "age_seconds": 160670
     },
     {
       "worker_id": "calib-v6-w3b",
@@ -719,7 +740,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T19:48:43.181053+00:00",
       "last_heartbeat_at": "2026-12-16T20:02:26.969176+00:00",
-      "age_seconds": 160493
+      "age_seconds": 160679
     },
     {
       "worker_id": "calib-v5-w1",
@@ -729,7 +750,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T18:51:53.330193+00:00",
       "last_heartbeat_at": "2026-12-16T19:58:14.317764+00:00",
-      "age_seconds": 160745
+      "age_seconds": 160931
     },
     {
       "worker_id": "calib-v6-w3",
@@ -742,7 +763,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T19:44:09.150769+00:00",
       "last_heartbeat_at": "2026-12-16T19:47:57.810621+00:00",
-      "age_seconds": 161362
+      "age_seconds": 161548
     },
     {
       "worker_id": "calib-v3-w3",
@@ -752,7 +773,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T16:29:49.217965+00:00",
       "last_heartbeat_at": "2026-12-16T19:42:49.790035+00:00",
-      "age_seconds": 161670
+      "age_seconds": 161856
     },
     {
       "worker_id": "calib-v5-w2b",
@@ -762,7 +783,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T19:37:33.995719+00:00",
       "last_heartbeat_at": "2026-12-16T19:39:34.192271+00:00",
-      "age_seconds": 161865
+      "age_seconds": 162051
     },
     {
       "worker_id": "calib-v5-w2",
@@ -772,7 +793,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T19:34:29.539651+00:00",
       "last_heartbeat_at": "2026-12-16T19:37:00.206785+00:00",
-      "age_seconds": 162019
+      "age_seconds": 162205
     },
     {
       "worker_id": "calib-v4-w2",
@@ -782,7 +803,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T18:37:15.532843+00:00",
       "last_heartbeat_at": "2026-12-16T19:34:16.837913+00:00",
-      "age_seconds": 162183
+      "age_seconds": 162369
     },
     {
       "worker_id": "calib-v4-w1",
@@ -792,7 +813,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T17:14:15.458370+00:00",
       "last_heartbeat_at": "2026-12-16T18:51:25.122167+00:00",
-      "age_seconds": 164754
+      "age_seconds": 164941
     },
     {
       "worker_id": "calib-v3-w2",
@@ -802,7 +823,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T16:50:15.262306+00:00",
       "last_heartbeat_at": "2026-12-16T18:36:55.123125+00:00",
-      "age_seconds": 165624
+      "age_seconds": 165811
     },
     {
       "worker_id": "calib-v3-w1",
@@ -812,7 +833,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T16:29:48.245234+00:00",
       "last_heartbeat_at": "2026-12-16T17:13:38.235987+00:00",
-      "age_seconds": 170621
+      "age_seconds": 170807
     },
     {
       "worker_id": "calib-v2-w2b",
@@ -822,7 +843,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T16:25:25.769391+00:00",
       "last_heartbeat_at": "2026-12-16T16:49:18.104944+00:00",
-      "age_seconds": 172081
+      "age_seconds": 172268
     },
     {
       "worker_id": "calib-v2-w1",
@@ -832,7 +853,7 @@
       "current_job_id": null,
       "started_at": "2026-12-16T16:09:01.883693+00:00",
       "last_heartbeat_at": "2026-12-16T16:27:20.083055+00:00",
-      "age_seconds": 173400
+      "age_seconds": 173586
     }
   ],
   "capabilities": {
